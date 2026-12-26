@@ -1,6 +1,3 @@
-import { OwnerDashboard } from './features/owner/OwnerDashboard';
-import { AdminDashboard } from './features/admin/AdminDashboard';
-import { BusinessProfilePage } from './features/businesses/BusinessProfilePage';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './features/auth/AuthContext';
@@ -11,10 +8,10 @@ import { ProtectedRoute } from './components/guards/ProtectedRoute';
 import { AuthPage } from './features/auth/AuthPage';
 import { HomePage } from './features/discovery/HomePage';
 import { SearchPage } from './features/discovery/SearchPage';
-<Route path="/business/:slug" element={<BusinessProfilePage />} />
-
-
-
+import { BusinessProfilePage } from './features/businesses/BusinessProfilePage';
+import { OwnerDashboard } from './features/owner/OwnerDashboard';
+import { AdminDashboard } from './features/admin/AdminDashboard';
+import { DealsPage } from './features/deals/DealsPage';
 
 const queryClient = new QueryClient();
 
@@ -44,15 +41,8 @@ export default function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="/auth" element={<AuthPage />} />
-                <Route
-                  path="/deals"
-                  element={
-                    <PlaceholderPage
-                      title="Today's Deals"
-                      desc="Active discounts and promotions from verified Vendora businesses will appear here in Phase 2."
-                    />
-                  }
-                />
+                <Route path="/business/:slug" element={<BusinessProfilePage />} />
+                <Route path="/deals" element={<DealsPage />} />
                 <Route
                   path="/profile"
                   element={
@@ -65,23 +55,21 @@ export default function App() {
                   }
                 />
                 <Route
-  path="/owner"
-  element={
-    <ProtectedRoute allowedRoles={['business_owner', 'admin']}>
-      <OwnerDashboard />
-    </ProtectedRoute>
-  }
-/>
-<Route
-  path="/admin"
-  element={
-    <ProtectedRoute allowedRoles={['admin']}>
-      <AdminDashboard />
-    </ProtectedRoute>
-  }
-/>
-
-              
+                  path="/owner"
+                  element={
+                    <ProtectedRoute allowedRoles={['business_owner', 'admin']}>
+                      <OwnerDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin"
+                  element={
+                    <ProtectedRoute allowedRoles={['admin']}>
+                      <AdminDashboard />
+                    </ProtectedRoute>
+                  }
+                />
                 <Route
                   path="*"
                   element={

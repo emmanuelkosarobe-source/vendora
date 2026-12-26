@@ -11,6 +11,7 @@ import {
   Clock,
   ExternalLink,
   AlertCircle,
+  Tag,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { formatNaira, slugify, UNIPORT_AREAS } from '../../lib/utils';
@@ -18,11 +19,25 @@ import { useAuth } from '../auth/AuthContext';
 import { ImageUpload } from '../../components/ImageUpload';
 import type { Business, Category, Product } from '../../types/database';
 
+interface Deal {
+  id: string;
+  business_id: string;
+  title: string;
+  description: string | null;
+  original_price: number;
+  deal_price: number;
+  image_url: string | null;
+  expires_at: string | null;
+  is_active: boolean;
+  created_at: string;
+}
+
 export function OwnerDashboard() {
   const { user } = useAuth();
   const [business, setBusiness] = useState<Business | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
+  const [deals, setDeals] = useState<Deal[]>([]);
   const [stats, setStats] = useState({ views: 0, whatsapp: 0, calls: 0 });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -46,6 +61,14 @@ export function OwnerDashboard() {
   const [pPrice, setPPrice] = useState('');
   const [pDesc, setPDesc] = useState('');
   const [pType, setPType] = useState<'product' | 'service'>('product');
+
+  // Deal form state
+  const [dTitle, setDTitle] = useState('');
+  const [dOriginalPrice, setDOriginalPrice] = useState('');
+  const [dDealPrice, setDDealPrice] = useState('');
+  const [dDesc, setDDesc] = useState('');
+  const [dExpiresAt, setDExpiresAt] = useState('');
+  const [dImageUrl, setDImageUrl] = useState('');
 
   const loadData = async () => {
     if (!user) return;
@@ -74,12 +97,14 @@ export function OwnerDashboard() {
       setLogoUrl(b.logo_url || '');
       setBannerUrl(b.banner_url || '');
 
-      const [prodRes, evtRes] = await Promise.all([
+      const [prodRes, evtRes, dealRes] = await Promise.all([
         supabase.from('products').select('*').eq('business_id', b.id).order('created_at', { ascending: false }),
         supabase.from('business_events').select('event_type').eq('business_id', b.id),
+        supabase.from('deals').select('*').eq('business_id', b.id).order('created_at', { ascending: false }),
       ]);
 
       if (prodRes.data) setProducts(prodRes.data as Product[]);
+      if (dealRes.data) setDeals(dealRes.data as Deal[]);
       if (evtRes.data) {
         setStats({
           views: evtRes.data.filter((e) => e.event_type === 'profile_view').length,
@@ -191,6 +216,62 @@ export function OwnerDashboard() {
     await loadData();
   };
 
+  const handleAddDeal = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!business) return;
+    setError(null);
+    setSuccess(null);
+
+    const origNum = Number(dOriginalPrice);
+    const dealNum = Number(dDealPrice);
+
+    if (isNaN(origNum) || origNum <= 0 || isNaN(dealNum) || dealNum < 0) {
+      setError('Please enter valid original and deal prices.');
+      return;
+    }
+    if (dealNum >= origNum) {
+      setError('Deal price should be lower than the original price.');
+      return;
+    }
+
+    const { error: insErr } = await supabase.from('deals').insert({
+      business_id: business.id,
+      title: dTitle.trim(),
+      description: dDesc.trim() || null,
+      original_price: origNum,
+      deal_price: dealNum,
+      image_url: dImageUrl || null,
+      expires_at: dExpiresAt ? new Date(dExpiresAt).toISOString() : null,
+      is_active: true,
+    });
+
+    if (insErr) {
+      setError(insErr.message);
+    } else {
+      setDTitle('');
+      setDOriginalPrice('');
+      setDDealPrice('');
+      setDDesc('');
+      setDExpiresAt('');
+      setDImageUrl('');
+      setSuccess("Deal posted! It is now live on Today's Deals.");
+      await loadData();
+    }
+  };
+
+  const toggleDealActive = async (deal: Deal) => {
+    await supabase
+      .from('deals')
+      .update({ is_active: !deal.is_active })
+      .eq('id', deal.id);
+    await loadData();
+  };
+
+  const deleteDeal = async (id: string) => {
+    await supabase.from('deals').delete().eq('id', id);
+    await loadData();
+  };
+
   if (loading) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-12">
@@ -207,7 +288,7 @@ export function OwnerDashboard() {
             Business Dashboard
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Manage your Vendora storefront, products, and real customer engagement.
+            Manage your Vendora storefront, products, deals, and real customer engagement.
           </p>
         </div>
 
@@ -422,6 +503,167 @@ export function OwnerDashboard() {
           {saving ? 'Saving...' : business ? 'Save Changes' : 'Submit Business for Approval'}
         </button>
       </form>
+
+      {/* Today's Deals & Promotions Manager */}
+      {business && (
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Tag className="w-5 h-5 text-red-500" />
+              <h2 className="text-lg font-bold text-vendora-navy">Today&apos;s Deals & Promos</h2>
+            </div>
+            <Link to="/deals" className="text-xs font-semibold text-vendora-blue hover:underline">
+              View live deals →
+            </Link>
+          </div>
+
+          <form onSubmit={handleAddDeal} className="space-y-4 pb-5 border-b border-slate-100">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Deal Title</label>
+                <input
+                  type="text"
+                  required
+                  value={dTitle}
+                  onChange={(e) => setDTitle(e.target.value)}
+                  placeholder="e.g. Weekend Shawarma Combo"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  Expiry Date (Optional)
+                </label>
+                <input
+                  type="date"
+                  value={dExpiresAt}
+                  onChange={(e) => setDExpiresAt(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  Original Price (₦)
+                </label>
+                <input
+                  type="number"
+                  required
+                  min="1"
+                  value={dOriginalPrice}
+                  onChange={(e) => setDOriginalPrice(e.target.value)}
+                  placeholder="e.g. 5000"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  Discounted Deal Price (₦)
+                </label>
+                <input
+                  type="number"
+                  required
+                  min="0"
+                  value={dDealPrice}
+                  onChange={(e) => setDDealPrice(e.target.value)}
+                  placeholder="e.g. 3500"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Short Description (Optional)
+              </label>
+              <input
+                type="text"
+                value={dDesc}
+                onChange={(e) => setDDesc(e.target.value)}
+                placeholder="e.g. Includes free chilled drink. Valid for Choba deliveries."
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+              />
+            </div>
+
+            <div className="max-w-sm">
+              <ImageUpload
+                label="Deal Photo (Optional)"
+                folder="banners"
+                value={dImageUrl}
+                onChange={(url) => setDImageUrl(url)}
+                aspect="wide"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-xl text-sm transition-colors cursor-pointer"
+            >
+              <Plus className="w-4 h-4" /> Post Deal
+            </button>
+          </form>
+
+          {deals.length > 0 ? (
+            <div className="divide-y divide-slate-100">
+              {deals.map((deal) => {
+                const discount =
+                  deal.original_price > 0
+                    ? Math.round(
+                        ((deal.original_price - deal.deal_price) / deal.original_price) * 100
+                      )
+                    : 0;
+
+                return (
+                  <div key={deal.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="font-bold text-vendora-navy text-sm">
+                        {deal.title}{' '}
+                        {discount > 0 && (
+                          <span className="ml-1.5 text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                            -{discount}%
+                          </span>
+                        )}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        <span className="font-semibold text-vendora-navy">
+                          {formatNaira(deal.deal_price)}
+                        </span>{' '}
+                        <span className="line-through">{formatNaira(deal.original_price)}</span>
+                        {deal.expires_at
+                          ? ` • Ends ${new Date(deal.expires_at).toLocaleDateString()}`
+                          : ''}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => toggleDealActive(deal)}
+                        className={`text-xs font-semibold px-3 py-1 rounded-full cursor-pointer transition-colors ${
+                          deal.is_active
+                            ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                            : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
+                        }`}
+                      >
+                        {deal.is_active ? 'Active' : 'Paused'}
+                      </button>
+                      <button
+                        onClick={() => deleteDeal(deal.id)}
+                        title="Delete deal"
+                        className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500">No deals posted yet.</p>
+          )}
+        </div>
+      )}
 
       {/* Products & Services Manager */}
       {business && (
