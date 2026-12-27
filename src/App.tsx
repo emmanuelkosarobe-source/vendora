@@ -1,3 +1,4 @@
+import { PricingPage } from './features/pricing/PricingPage';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './features/auth/AuthContext';
@@ -51,6 +52,7 @@ export default function App() {
                 <Route path="/business/:slug" element={<BusinessProfilePage />} />
                 <Route path="/deals" element={<DealsPage />} />
                 <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="/pricing" element={<PricingPage />} />
                 <Route path="/terms" element={<TermsPage />} />
                 <Route
                   path="/profile"
