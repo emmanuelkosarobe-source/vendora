@@ -62,6 +62,7 @@ export function OwnerDashboard() {
   const [pPrice, setPPrice] = useState('');
   const [pDesc, setPDesc] = useState('');
   const [pType, setPType] = useState<'product' | 'service'>('product');
+  const [pImageUrl, setPImageUrl] = useState('');
 
   // Deal form state
   const [dTitle, setDTitle] = useState('');
@@ -191,6 +192,7 @@ export function OwnerDashboard() {
       description: pDesc.trim() || null,
       price: priceNum,
       type: pType,
+      image_url: pImageUrl || null,
       is_available: true,
     });
 
@@ -200,6 +202,7 @@ export function OwnerDashboard() {
       setPName('');
       setPPrice('');
       setPDesc('');
+      setPImageUrl('');
       await loadData();
     }
   };
@@ -676,79 +679,103 @@ export function OwnerDashboard() {
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
           <h2 className="text-lg font-bold text-vendora-navy">Products & Services</h2>
 
-          <form onSubmit={handleAddProduct} className="grid grid-cols-1 sm:grid-cols-12 gap-3 pb-5 border-b border-slate-100">
-            <input
-              type="text"
-              required
-              value={pName}
-              onChange={(e) => setPName(e.target.value)}
-              placeholder="Item name (e.g. Jollof Rice Combo)"
-              className="sm:col-span-4 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-            />
-            <input
-              type="number"
-              required
-              min="0"
-              value={pPrice}
-              onChange={(e) => setPPrice(e.target.value)}
-              placeholder="Price (₦)"
-              className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-            />
-            <select
-              value={pType}
-              onChange={(e) => setPType(e.target.value as 'product' | 'service')}
-              className="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-            >
-              <option value="product">Product</option>
-              <option value="service">Service</option>
-            </select>
-            <input
-              type="text"
-              value={pDesc}
-              onChange={(e) => setPDesc(e.target.value)}
-              placeholder="Short note (optional)"
-              className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-            />
-            <button
-              type="submit"
-              className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 bg-vendora-emerald hover:bg-emerald-600 text-white font-semibold py-2 rounded-xl text-sm transition-colors cursor-pointer"
-            >
-              <Plus className="w-4 h-4" /> Add
-            </button>
+          <form onSubmit={handleAddProduct} className="space-y-4 pb-5 border-b border-slate-100">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <input
+                type="text"
+                required
+                value={pName}
+                onChange={(e) => setPName(e.target.value)}
+                placeholder="Item name (e.g. Jollof Rice Combo)"
+                className="sm:col-span-4 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+              />
+              <input
+                type="number"
+                required
+                min="0"
+                value={pPrice}
+                onChange={(e) => setPPrice(e.target.value)}
+                placeholder="Price (₦)"
+                className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+              />
+              <select
+                value={pType}
+                onChange={(e) => setPType(e.target.value as 'product' | 'service')}
+                className="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+              >
+                <option value="product">Product</option>
+                <option value="service">Service</option>
+              </select>
+              <input
+                type="text"
+                value={pDesc}
+                onChange={(e) => setPDesc(e.target.value)}
+                placeholder="Short note (optional)"
+                className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+              />
+              <button
+                type="submit"
+                className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 bg-vendora-emerald hover:bg-emerald-600 text-white font-semibold py-2 rounded-xl text-sm transition-colors cursor-pointer"
+              >
+                <Plus className="w-4 h-4" /> Add
+              </button>
+            </div>
+
+            <div className="max-w-xs">
+              <ImageUpload
+                label="Product Photo (Optional)"
+                folder="banners"
+                value={pImageUrl}
+                onChange={(url) => setPImageUrl(url)}
+                aspect="square"
+              />
+            </div>
           </form>
 
           {products.length > 0 ? (
             <div className="divide-y divide-slate-100">
-              {products.map((item) => (
-                <div key={item.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <p className="font-bold text-vendora-navy text-sm">{item.name}</p>
-                    <p className="text-xs text-slate-500">
-                      {formatNaira(item.price)} • {item.type}
-                      {item.description ? ` — ${item.description}` : ''}
-                    </p>
+              {products.map((item) => {
+                const imgUrl = (item as Product & { image_url?: string | null }).image_url;
+                return (
+                  <div key={item.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      {imgUrl && (
+                        <img
+                          src={imgUrl}
+                          alt={item.name}
+                          className="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0"
+                        />
+                      )}
+                      <div>
+                        <p className="font-bold text-vendora-navy text-sm">{item.name}</p>
+                        <p className="text-xs text-slate-500">
+                          {formatNaira(item.price)} • {item.type}
+                          {item.description ? ` — ${item.description}` : ''}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => toggleAvailability(item)}
+                        className={`text-xs font-semibold px-3 py-1 rounded-full cursor-pointer transition-colors ${
+                          item.is_available
+                            ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                            : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
+                        }`}
+                      >
+                        {item.is_available ? 'In Stock' : 'Out of Stock'}
+                      </button>
+                      <button
+                        onClick={() => deleteProduct(item.id)}
+                        title="Delete item"
+                        className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => toggleAvailability(item)}
-                      className={`text-xs font-semibold px-3 py-1 rounded-full cursor-pointer transition-colors ${
-                        item.is_available
-                          ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                          : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
-                      }`}
-                    >
-                      {item.is_available ? 'In Stock' : 'Out of Stock'}
-                    </button>
-                    <button
-                      onClick={() => deleteProduct(item.id)}
-                      title="Delete item"
-                      className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <p className="text-sm text-slate-500">No products or services added yet.</p>
