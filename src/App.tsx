@@ -1,3 +1,4 @@
+import { ResetPasswordPage } from './features/auth/ResetPasswordPage';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './features/auth/AuthContext';
@@ -43,6 +44,7 @@ export default function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="/auth" element={<AuthPage />} />
+                <Route path="/reset-password" element={<ResetPasswordPage />} />
                 <Route path="/business/:slug" element={<BusinessProfilePage />} />
                 <Route path="/deals" element={<DealsPage />} />
                 <Route
