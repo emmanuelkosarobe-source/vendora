@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Check, Sparkles, Zap, Store, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
 import { supabase } from '../../lib/supabase';
@@ -84,6 +84,10 @@ const PLANS: Plan[] = [
 export function PricingPage() {
   const { user, profile } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const reason = searchParams.get('reason');
+  const currentPlanParam = searchParams.get('plan') || 'free';
+
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -175,13 +179,22 @@ export function PricingPage() {
         >
           Plans for Vendors
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-vendora-navy">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0A2540]">
           Grow your business on Findora
         </h1>
         <p className="text-sm sm:text-base text-slate-600">
           Start free and upgrade anytime to unlock featured placement, deals, and more customer reach around UniPort.
         </p>
       </div>
+
+      {reason === 'product_limit' && (
+        <div className="max-w-xl mx-auto flex items-start gap-2.5 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
+          <Sparkles className="w-4 h-4 mt-0.5 shrink-0 text-[#F59E0B]" />
+          <span>
+            You&apos;ve reached your <strong className="capitalize">{currentPlanParam}</strong> plan product limit. Upgrade below to list more products and reach more customers.
+          </span>
+        </div>
+      )}
 
       {error && (
         <div className="max-w-xl mx-auto flex items-start gap-2.5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
@@ -226,15 +239,15 @@ export function PricingPage() {
                 <div className="flex items-center gap-2.5 mb-4">
                   <div
                     style={{ backgroundColor: isFeatured ? '#EFF6FF' : '#F8FAFC' }}
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-vendora-blue"
+                    className="w-10 h-10 rounded-xl flex items-center justify-center text-[#1D64EC]"
                   >
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h2 className="text-xl font-extrabold text-vendora-navy">{plan.name}</h2>
+                  <h2 className="text-xl font-extrabold text-[#0A2540]">{plan.name}</h2>
                 </div>
 
                 <div className="flex items-baseline gap-1 mb-2">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-vendora-navy">
+                  <span className="text-3xl sm:text-4xl font-extrabold text-[#0A2540]">
                     ₦{plan.priceNaira.toLocaleString()}
                   </span>
                   <span className="text-sm text-slate-500 font-medium">{plan.period}</span>

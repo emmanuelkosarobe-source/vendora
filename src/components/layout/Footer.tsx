@@ -10,13 +10,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <Link to="/" className="inline-flex items-center">
-  <img
-    src="/findora-logo.png"
-    alt="Findora"
-    className="h-12 sm:h-14 w-auto object-contain"
-  />
-</Link>
-
+              <img
+                src="/findora-logo.png"
+                alt="Findora"
+                className="h-12 sm:h-14 w-auto object-contain"
+              />
+            </Link>
 
             <p className="text-sm text-blue-200/90 mt-4 max-w-xs leading-relaxed">
               Connecting customers with trusted local businesses, products, and services across UniPort, Choba, and Port Harcourt.
@@ -30,6 +29,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-blue-200">
               <li><Link to="/search" className="hover:text-white transition-colors">Find Businesses</Link></li>
               <li><Link to="/deals" className="hover:text-white transition-colors">Today&apos;s Deals</Link></li>
+              <li><Link to="/pricing" className="hover:text-white transition-colors">Pricing &amp; Plans</Link></li>
               <li><Link to="/auth?mode=business" className="hover:text-white transition-colors">List Your Business</Link></li>
             </ul>
           </div>
