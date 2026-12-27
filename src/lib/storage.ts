@@ -1,6 +1,6 @@
 import { supabase } from './supabase';
 
-const BUCKET = 'vendora-media';
+const BUCKET = 'Findora-media';
 
 /**
  * Compresses/validates and uploads an image to Supabase Storage.

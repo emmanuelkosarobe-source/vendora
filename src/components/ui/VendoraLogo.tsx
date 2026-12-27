@@ -1,11 +1,11 @@
-interface VendoraLogoProps {
+interface FindoraLogoProps {
   variant?: 'light' | 'dark';
   showTagline?: boolean;
 }
 
-export function VendoraLogo({ variant = 'light', showTagline = false }: VendoraLogoProps) {
-  const textColor = variant === 'light' ? 'text-white' : 'text-vendora-navy';
-  const markBg = variant === 'light' ? 'bg-white text-vendora-navy' : 'bg-vendora-navy text-white';
+export function FindoraLogo({ variant = 'light', showTagline = false }: FindoraLogoProps) {
+  const textColor = variant === 'light' ? 'text-white' : 'text-Findora-navy';
+  const markBg = variant === 'light' ? 'bg-white text-Findora-navy' : 'bg-Findora-navy text-white';
 
   return (
     <div className="inline-flex items-center gap-2.5 select-none">
@@ -17,7 +17,7 @@ export function VendoraLogo({ variant = 'light', showTagline = false }: VendoraL
       </div>
       <div className="flex flex-col leading-none">
         <span className={`text-xl font-extrabold tracking-tight ${textColor}`}>
-          Vendora
+          Findora
         </span>
         {showTagline && (
           <span className={`text-[10px] font-semibold tracking-wider uppercase mt-0.5 ${variant === 'light' ? 'text-blue-200' : 'text-slate-500'}`}>

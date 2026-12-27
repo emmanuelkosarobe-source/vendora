@@ -14,7 +14,7 @@ export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) 
   if (loading) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-vendora-blue border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-Findora-blue border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }

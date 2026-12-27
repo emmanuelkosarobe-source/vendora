@@ -19,9 +19,9 @@ function PlaceholderPage({ title, desc }: { title: string; desc: string }) {
   return (
     <div className="max-w-4xl mx-auto px-4 py-16 text-center">
       <div className="bg-white rounded-2xl border border-slate-200 p-10">
-        <h1 className="text-2xl font-bold text-vendora-navy">{title}</h1>
+        <h1 className="text-2xl font-bold text-Findora-navy">{title}</h1>
         <p className="text-sm text-slate-500 mt-2">{desc}</p>
-        <Link to="/" className="inline-block mt-6 text-sm font-semibold text-vendora-blue hover:underline">
+        <Link to="/" className="inline-block mt-6 text-sm font-semibold text-Findora-blue hover:underline">
           ← Return Home
         </Link>
       </div>
@@ -34,7 +34,7 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <BrowserRouter>
-          <div className="min-h-screen flex flex-col bg-vendora-soft text-vendora-navy">
+          <div className="min-h-screen flex flex-col bg-Findora-soft text-Findora-navy">
             <Navbar />
             <main className="flex-1">
               <Routes>

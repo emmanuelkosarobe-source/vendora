@@ -1,6 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Store, ShieldCheck, User, LogOut } from 'lucide-react';
-import { VendoraLogo } from '../ui/VendoraLogo';
 import { useAuth } from '../../features/auth/AuthContext';
 
 export function Navbar() {
@@ -24,8 +23,12 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-vendora-navy text-white shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <Link to="/" className="focus:outline-none">
-          <VendoraLogo variant="light" />
+        <Link to="/" className="flex items-center gap-2 shrink-0 bg-white px-2.5 py-1 rounded-lg">
+          <img
+            src="/findora-logo.png"
+            alt="Findora"
+            className="h-8 sm:h-9 w-auto object-contain"
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-6">

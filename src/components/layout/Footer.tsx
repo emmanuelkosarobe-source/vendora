@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
-import { VendoraLogo } from '../ui/VendoraLogo';
+import { FindoraLogo } from '../ui/FindoraLogo';
 
 export function Footer() {
   return (
-    <footer className="bg-vendora-navy text-blue-100 mt-16 pb-20 md:pb-8">
+    <footer className="bg-Findora-navy text-blue-100 mt-16 pb-20 md:pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <VendoraLogo variant="light" showTagline />
+            <FindoraLogo variant="light" showTagline />
             <p className="text-sm text-blue-200/90 mt-4 max-w-xs leading-relaxed">
               Connecting customers with trusted local businesses, products, and services across UniPort, Choba, and Port Harcourt.
             </p>
@@ -37,7 +37,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 mt-10 pt-6 text-xs text-blue-200/70 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span>© {new Date().getFullYear()} Vendora. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Findora. All rights reserved.</span>
           <span>Discover. Connect. Grow.</span>
         </div>
       </div>

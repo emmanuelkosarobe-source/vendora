@@ -97,7 +97,7 @@ export function SearchPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-6">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-vendora-navy">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-Findora-navy">
           Discover Businesses
         </h1>
         <p className="text-sm text-slate-600 mt-1">
@@ -118,16 +118,16 @@ export function SearchPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search business name or service..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-Findora-blue"
             />
           </div>
 
           <div className="md:col-span-3 relative">
-            <MapPin className="w-4 h-4 text-vendora-blue absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <MapPin className="w-4 h-4 text-Findora-blue absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <select
               value={area}
               onChange={(e) => setArea(e.target.value)}
-              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vendora-blue cursor-pointer"
+              className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-Findora-blue cursor-pointer"
             >
               {UNIPORT_AREAS.map((loc) => (
                 <option key={loc} value={loc}>
@@ -141,7 +141,7 @@ export function SearchPage() {
             <select
               value={categorySlug}
               onChange={(e) => setCategorySlug(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vendora-blue cursor-pointer"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-Findora-blue cursor-pointer"
             >
               <option value="">All Categories</option>
               {categories.map((cat) => (
@@ -155,7 +155,7 @@ export function SearchPage() {
           <div className="md:col-span-2">
             <button
               type="submit"
-              className="w-full bg-vendora-blue hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl text-sm transition-colors cursor-pointer"
+              className="w-full bg-Findora-blue hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl text-sm transition-colors cursor-pointer"
             >
               Apply Filters
             </button>
@@ -168,16 +168,16 @@ export function SearchPage() {
               type="checkbox"
               checked={verifiedOnly}
               onChange={(e) => setVerifiedOnly(e.target.checked)}
-              className="w-4 h-4 rounded accent-vendora-emerald"
+              className="w-4 h-4 rounded accent-Findora-emerald"
             />
-            <CheckCircle2 className="w-4 h-4 text-vendora-emerald" />
+            <CheckCircle2 className="w-4 h-4 text-Findora-emerald" />
             Verified businesses only
           </label>
 
           <button
             type="button"
             onClick={clearFilters}
-            className="text-xs font-semibold text-slate-500 hover:text-vendora-navy cursor-pointer inline-flex items-center gap-1"
+            className="text-xs font-semibold text-slate-500 hover:text-Findora-navy cursor-pointer inline-flex items-center gap-1"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             Reset all filters
@@ -200,14 +200,14 @@ export function SearchPage() {
               to={`/business/${biz.slug}`}
               className="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col"
             >
-              <div className={`h-2 ${biz.is_featured ? 'bg-vendora-amber' : 'bg-vendora-blue'}`} />
+              <div className={`h-2 ${biz.is_featured ? 'bg-Findora-amber' : 'bg-Findora-blue'}`} />
               <div className="p-5 flex-1 flex flex-col">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h2 className="text-lg font-bold text-vendora-navy flex items-center gap-1.5">
+                    <h2 className="text-lg font-bold text-Findora-navy flex items-center gap-1.5">
                       {biz.name}
                       {biz.is_verified && (
-                        <CheckCircle2 className="w-4 h-4 text-vendora-emerald shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-Findora-emerald shrink-0" />
                       )}
                     </h2>
                     <p className="text-xs font-medium text-slate-500 mt-0.5">
@@ -224,7 +224,7 @@ export function SearchPage() {
                 <p className="text-sm text-slate-600 mt-3 line-clamp-2 flex-1">
                   {biz.short_description}
                 </p>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-vendora-blue">
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-Findora-blue">
                   <span>View Profile & Catalogue</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>
@@ -234,8 +234,8 @@ export function SearchPage() {
         </div>
       ) : (
         <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
-          <Store className="w-10 h-10 text-vendora-blue mx-auto mb-3 opacity-80" />
-          <h2 className="text-lg font-bold text-vendora-navy">
+          <Store className="w-10 h-10 text-Findora-blue mx-auto mb-3 opacity-80" />
+          <h2 className="text-lg font-bold text-Findora-navy">
             No businesses found
           </h2>
           <p className="text-sm text-slate-500 mt-1 max-w-md mx-auto">
@@ -243,7 +243,7 @@ export function SearchPage() {
           </p>
           <button
             onClick={clearFilters}
-            className="mt-5 bg-vendora-blue hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer"
+            className="mt-5 bg-Findora-blue hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer"
           >
             Clear Filters
           </button>

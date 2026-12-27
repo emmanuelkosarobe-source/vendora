@@ -83,13 +83,13 @@ export function BusinessProfilePage() {
       <div className="max-w-3xl mx-auto px-4 py-16 text-center">
         <div className="bg-white rounded-2xl border border-slate-200 p-10">
           <Store className="w-10 h-10 text-slate-400 mx-auto mb-3" />
-          <h1 className="text-xl font-bold text-vendora-navy">Business not found</h1>
+          <h1 className="text-xl font-bold text-Findora-navy">Business not found</h1>
           <p className="text-sm text-slate-500 mt-1">
             This listing may have been removed or is pending approval.
           </p>
           <Link
             to="/search"
-            className="inline-block mt-6 bg-vendora-blue text-white text-sm font-semibold px-5 py-2.5 rounded-xl"
+            className="inline-block mt-6 bg-Findora-blue text-white text-sm font-semibold px-5 py-2.5 rounded-xl"
           >
             Browse Businesses
           </Link>
@@ -100,14 +100,14 @@ export function BusinessProfilePage() {
 
   const waUrl = buildWhatsAppLink(
     business.whatsapp,
-    `Hello ${business.name}, I found your business on Vendora and would like to make an enquiry.`
+    `Hello ${business.name}, I found your business on Findora and would like to make an enquiry.`
   );
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <Link
         to="/search"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-vendora-blue hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-Findora-blue hover:underline"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to Search
@@ -115,12 +115,12 @@ export function BusinessProfilePage() {
 
       {/* Header Card */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className={`h-3 ${business.is_featured ? 'bg-vendora-amber' : 'bg-vendora-blue'}`} />
+        <div className={`h-3 ${business.is_featured ? 'bg-Findora-amber' : 'bg-Findora-blue'}`} />
         <div className="p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-vendora-navy">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-Findora-navy">
                   {business.name}
                 </h1>
                 {business.is_verified && (
@@ -134,16 +134,16 @@ export function BusinessProfilePage() {
                 {business.category?.name || 'Local Business'}
               </p>
               <p className="text-sm text-slate-600 mt-2 inline-flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-vendora-blue shrink-0" />
+                <MapPin className="w-4 h-4 text-Findora-blue shrink-0" />
                 {business.address}, {business.area}, {business.city}
               </p>
             </div>
 
             <button
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-slate-700 bg-vendora-soft hover:bg-blue-100 px-4 py-2 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-slate-700 bg-Findora-soft hover:bg-blue-100 px-4 py-2 rounded-xl transition-colors cursor-pointer"
             >
-              {copied ? <Check className="w-4 h-4 text-vendora-emerald" /> : <Share2 className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-Findora-emerald" /> : <Share2 className="w-4 h-4" />}
               {copied ? 'Link Copied' : 'Share'}
             </button>
           </div>
@@ -159,7 +159,7 @@ export function BusinessProfilePage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent(business.id, 'whatsapp_click')}
-              className="flex items-center justify-center gap-2 bg-vendora-emerald hover:bg-emerald-600 text-white font-semibold py-3 rounded-xl shadow-sm transition-colors"
+              className="flex items-center justify-center gap-2 bg-Findora-emerald hover:bg-emerald-600 text-white font-semibold py-3 rounded-xl shadow-sm transition-colors"
             >
               <MessageCircle className="w-5 h-5" />
               Chat on WhatsApp
@@ -167,7 +167,7 @@ export function BusinessProfilePage() {
             <a
               href={`tel:${business.phone}`}
               onClick={() => trackEvent(business.id, 'call_click')}
-              className="flex items-center justify-center gap-2 bg-vendora-navy hover:bg-[#0D3B8E] text-white font-semibold py-3 rounded-xl shadow-sm transition-colors"
+              className="flex items-center justify-center gap-2 bg-Findora-navy hover:bg-[#0D3B8E] text-white font-semibold py-3 rounded-xl shadow-sm transition-colors"
             >
               <Phone className="w-5 h-5" />
               Call {business.phone}
@@ -179,8 +179,8 @@ export function BusinessProfilePage() {
       {/* Products & Services Catalogue */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
         <div className="flex items-center gap-2 mb-6">
-          <ShoppingBag className="w-5 h-5 text-vendora-blue" />
-          <h2 className="text-xl font-bold text-vendora-navy">Products & Services</h2>
+          <ShoppingBag className="w-5 h-5 text-Findora-blue" />
+          <h2 className="text-xl font-bold text-Findora-navy">Products & Services</h2>
         </div>
 
         {products.length > 0 ? (
@@ -202,7 +202,7 @@ export function BusinessProfilePage() {
                   <div className="p-4 flex flex-col justify-between flex-1">
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-bold text-vendora-navy">{item.name}</h3>
+                        <h3 className="font-bold text-Findora-navy">{item.name}</h3>
                         <span
                           className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full shrink-0 ${
                             item.is_available
@@ -218,18 +218,18 @@ export function BusinessProfilePage() {
                       )}
                     </div>
                     <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between">
-                      <span className="text-base font-extrabold text-vendora-blue">
+                      <span className="text-base font-extrabold text-Findora-blue">
                         {formatNaira(item.price)}
                       </span>
                       <a
                         href={buildWhatsAppLink(
                           business.whatsapp,
-                          `Hello ${business.name}, I'm interested in "${item.name}" (${formatNaira(item.price)}) from Vendora.`
+                          `Hello ${business.name}, I'm interested in "${item.name}" (${formatNaira(item.price)}) from Findora.`
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent(business.id, 'product_view', item.id)}
-                        className="text-xs font-semibold text-vendora-emerald hover:underline"
+                        className="text-xs font-semibold text-Findora-emerald hover:underline"
                       >
                         Enquire →
                       </a>
