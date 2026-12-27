@@ -105,8 +105,8 @@ export function BusinessReviews({ businessId }: BusinessReviewsProps) {
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <MessageSquare className="w-5 h-5 text-Findora-blue" />
-          <h2 className="text-xl font-bold text-Findora-navy">Customer Reviews</h2>
+          <MessageSquare className="w-5 h-5 text-vendora-blue" />
+          <h2 className="text-xl font-bold text-vendora-navy">Customer Reviews</h2>
         </div>
 
         {avgRating && (
@@ -126,7 +126,7 @@ export function BusinessReviews({ businessId }: BusinessReviewsProps) {
           onSubmit={handleSubmit}
           className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3"
         >
-          <p className="text-sm font-semibold text-Findora-navy">
+          <p className="text-sm font-semibold text-vendora-navy">
             {myReview ? 'Update your review' : 'Leave a review'}
           </p>
 
@@ -160,7 +160,7 @@ export function BusinessReviews({ businessId }: BusinessReviewsProps) {
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Share your experience with this business (optional)..."
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-Findora-blue"
+            className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vendora-blue"
           />
 
           {error && <p className="text-xs text-red-600 font-medium">{error}</p>}
@@ -169,7 +169,7 @@ export function BusinessReviews({ businessId }: BusinessReviewsProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="bg-Findora-blue hover:bg-blue-700 disabled:opacity-60 text-white font-semibold px-4 py-2 rounded-xl text-sm transition-colors cursor-pointer"
+            className="bg-vendora-blue hover:bg-blue-700 disabled:opacity-60 text-white font-semibold px-4 py-2 rounded-xl text-sm transition-colors cursor-pointer"
           >
             {submitting
               ? 'Saving...'
@@ -185,7 +185,7 @@ export function BusinessReviews({ businessId }: BusinessReviewsProps) {
           </p>
           <Link
             to="/auth"
-            className="text-sm font-semibold text-Findora-blue hover:underline"
+            className="text-sm font-semibold text-vendora-blue hover:underline"
           >
             Sign in →
           </Link>
@@ -201,7 +201,7 @@ export function BusinessReviews({ businessId }: BusinessReviewsProps) {
             <div key={rev.id} className="py-4 first:pt-0 last:pb-0">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-bold text-Findora-navy">{rev.reviewer_name}</p>
+                  <p className="text-sm font-bold text-vendora-navy">{rev.reviewer_name}</p>
                   <div className="flex items-center gap-1 mt-0.5">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <Star

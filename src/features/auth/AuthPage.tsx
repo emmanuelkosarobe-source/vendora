@@ -58,7 +58,7 @@ export function AuthPage() {
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
-        <div className="bg-Findora-navy px-6 py-8 text-center">
+        <div className="bg-vendora-navy px-6 py-8 text-center">
           <div className="flex justify-center mb-3">
             <img
   src="/findora-logo.png"
@@ -87,8 +87,8 @@ export function AuthPage() {
               }}
               className={`py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer ${
                 mode === 'signin'
-                  ? 'bg-white text-Findora-navy shadow-sm'
-                  : 'text-slate-600 hover:text-Findora-navy'
+                  ? 'bg-white text-vendora-navy shadow-sm'
+                  : 'text-slate-600 hover:text-vendora-navy'
               }`}
             >
               Sign In
@@ -101,8 +101,8 @@ export function AuthPage() {
               }}
               className={`py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer ${
                 mode === 'signup'
-                  ? 'bg-white text-Findora-navy shadow-sm'
-                  : 'text-slate-600 hover:text-Findora-navy'
+                  ? 'bg-white text-vendora-navy shadow-sm'
+                  : 'text-slate-600 hover:text-vendora-navy'
               }`}
             >
               Create Account
@@ -136,7 +136,7 @@ export function AuthPage() {
                       onClick={() => setRole('customer')}
                       className={`flex items-center justify-center gap-2 p-3 rounded-xl border-2 text-sm font-semibold transition-all cursor-pointer ${
                         role === 'customer'
-                          ? 'border-Findora-blue bg-Findora-soft text-Findora-blue'
+                          ? 'border-vendora-blue bg-Findora-soft text-vendora-blue'
                           : 'border-slate-200 text-slate-600 hover:border-slate-300'
                       }`}
                     >
@@ -148,7 +148,7 @@ export function AuthPage() {
                       onClick={() => setRole('business_owner')}
                       className={`flex items-center justify-center gap-2 p-3 rounded-xl border-2 text-sm font-semibold transition-all cursor-pointer ${
                         role === 'business_owner'
-                          ? 'border-Findora-blue bg-Findora-soft text-Findora-blue'
+                          ? 'border-vendora-blue bg-Findora-soft text-vendora-blue'
                           : 'border-slate-200 text-slate-600 hover:border-slate-300'
                       }`}
                     >
@@ -170,7 +170,7 @@ export function AuthPage() {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="e.g. Emmanuel Osarobe"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-Findora-blue focus:border-transparent"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue focus:border-transparent"
                     />
                   </div>
                 </div>
@@ -189,7 +189,7 @@ export function AuthPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-Findora-blue focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue focus:border-transparent"
                 />
               </div>
             </div>
@@ -207,7 +207,7 @@ export function AuthPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-Findora-blue focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue focus:border-transparent"
                 />
               </div>
             </div>
@@ -215,7 +215,7 @@ export function AuthPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full flex items-center justify-center gap-2 bg-Findora-blue hover:bg-blue-700 disabled:opacity-60 text-white font-semibold py-3 rounded-xl shadow-sm transition-colors cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 bg-vendora-blue hover:bg-blue-700 disabled:opacity-60 text-white font-semibold py-3 rounded-xl shadow-sm transition-colors cursor-pointer"
             >
               {submitting
                 ? 'Please wait...'

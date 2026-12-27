@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-Findora-blue: #1463E8;
-  --color-Findora-navy: #082B66;
+  --color-vendora-blue: #1463E8;
+  --color-vendora-navy: #082B66;
   --color-Findora-soft: #EEF5FF;
   --color-Findora-emerald: #18A875;
   --color-Findora-amber: #F59E0B;

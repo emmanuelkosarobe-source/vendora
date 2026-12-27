@@ -79,7 +79,7 @@ export function HomePage() {
   return (
     <div className="space-y-12 pb-8">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-Findora-navy via-[#0D3B8E] to-Findora-blue text-white">
+      <section className="bg-gradient-to-br from-vendora-navy via-[#0D3B8E] to-vendora-blue text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 text-blue-100 px-3 py-1 rounded-full mb-4">
@@ -105,16 +105,16 @@ export function HomePage() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search restaurants, laptop repair, sneakers..."
-                  className="w-full pl-11 pr-4 py-3 text-Findora-navy placeholder-slate-400 text-sm sm:text-base rounded-xl focus:outline-none"
+                  className="w-full pl-11 pr-4 py-3 text-vendora-navy placeholder-slate-400 text-sm sm:text-base rounded-xl focus:outline-none"
                 />
               </div>
 
               <div className="relative sm:w-48 border-t sm:border-t-0 sm:border-l border-slate-200">
-                <MapPin className="w-4 h-4 text-Findora-blue absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <MapPin className="w-4 h-4 text-vendora-blue absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <select
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
-                  className="w-full pl-9 pr-3 py-3 text-sm font-medium text-Findora-navy bg-transparent rounded-xl focus:outline-none cursor-pointer"
+                  className="w-full pl-9 pr-3 py-3 text-sm font-medium text-vendora-navy bg-transparent rounded-xl focus:outline-none cursor-pointer"
                 >
                   {UNIPORT_AREAS.map((loc) => (
                     <option key={loc} value={loc}>
@@ -126,7 +126,7 @@ export function HomePage() {
 
               <button
                 type="submit"
-                className="bg-Findora-blue hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors cursor-pointer shrink-0"
+                className="bg-vendora-blue hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors cursor-pointer shrink-0"
               >
                 Search
               </button>
@@ -138,12 +138,12 @@ export function HomePage() {
       {/* Popular Categories */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl sm:text-2xl font-bold text-Findora-navy">
+          <h2 className="text-xl sm:text-2xl font-bold text-vendora-navy">
             Popular Categories
           </h2>
           <Link
             to="/search"
-            className="text-sm font-semibold text-Findora-blue hover:underline inline-flex items-center gap-1"
+            className="text-sm font-semibold text-vendora-blue hover:underline inline-flex items-center gap-1"
           >
             View all <ArrowRight className="w-4 h-4" />
           </Link>
@@ -156,12 +156,12 @@ export function HomePage() {
               <Link
                 key={cat.id}
                 to={`/search?category=${cat.slug}`}
-                className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-Findora-blue/40 transition-all group"
+                className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-vendora-blue/40 transition-all group"
               >
-                <div className="w-10 h-10 rounded-xl bg-Findora-soft text-Findora-blue flex items-center justify-center mb-3 group-hover:bg-Findora-blue group-hover:text-white transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-Findora-soft text-vendora-blue flex items-center justify-center mb-3 group-hover:bg-vendora-blue group-hover:text-white transition-colors">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-sm font-bold text-Findora-navy">{cat.name}</h3>
+                <h3 className="text-sm font-bold text-vendora-navy">{cat.name}</h3>
               </Link>
             );
           })}
@@ -176,12 +176,12 @@ export function HomePage() {
       {/* Featured & Approved Businesses */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl sm:text-2xl font-bold text-Findora-navy">
+          <h2 className="text-xl sm:text-2xl font-bold text-vendora-navy">
             Featured Businesses
           </h2>
           <Link
             to="/search"
-            className="text-sm font-semibold text-Findora-blue hover:underline inline-flex items-center gap-1"
+            className="text-sm font-semibold text-vendora-blue hover:underline inline-flex items-center gap-1"
           >
             Explore all <ArrowRight className="w-4 h-4" />
           </Link>
@@ -201,11 +201,11 @@ export function HomePage() {
                 to={`/business/${biz.slug}`}
                 className="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col"
               >
-                <div className={`h-2 ${biz.is_featured ? 'bg-Findora-amber' : 'bg-Findora-blue'}`} />
+                <div className={`h-2 ${biz.is_featured ? 'bg-Findora-amber' : 'bg-vendora-blue'}`} />
                 <div className="p-5 flex-1 flex flex-col">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="text-lg font-bold text-Findora-navy flex items-center gap-1.5">
+                      <h3 className="text-lg font-bold text-vendora-navy flex items-center gap-1.5">
                         {biz.name}
                         {biz.is_verified && (
                           <CheckCircle2 className="w-4 h-4 text-Findora-emerald shrink-0" />
@@ -225,7 +225,7 @@ export function HomePage() {
                   <p className="text-sm text-slate-600 mt-3 line-clamp-2 flex-1">
                     {biz.short_description}
                   </p>
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-Findora-blue">
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-vendora-blue">
                     <span>View Profile & Products</span>
                     <ArrowRight className="w-4 h-4" />
                   </div>
@@ -235,8 +235,8 @@ export function HomePage() {
           </div>
         ) : (
           <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
-            <Store className="w-10 h-10 text-Findora-blue mx-auto mb-3 opacity-80" />
-            <h3 className="text-lg font-bold text-Findora-navy">
+            <Store className="w-10 h-10 text-vendora-blue mx-auto mb-3 opacity-80" />
+            <h3 className="text-lg font-bold text-vendora-navy">
               Be one of the first businesses on Findora!
             </h3>
             <p className="text-sm text-slate-500 mt-1 max-w-md mx-auto">
@@ -244,7 +244,7 @@ export function HomePage() {
             </p>
             <Link
               to="/auth?mode=business"
-              className="inline-flex items-center gap-2 mt-5 bg-Findora-blue hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
+              className="inline-flex items-center gap-2 mt-5 bg-vendora-blue hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
             >
               List Your Business Free
               <ArrowRight className="w-4 h-4" />
@@ -255,7 +255,7 @@ export function HomePage() {
 
       {/* Business Owner CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-Findora-navy rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="bg-vendora-navy rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold">
               Own a business in Port Harcourt?
@@ -266,7 +266,7 @@ export function HomePage() {
           </div>
           <Link
             to="/auth?mode=business"
-            className="bg-Findora-amber hover:bg-amber-500 text-Findora-navy font-bold px-6 py-3 rounded-xl transition-colors shrink-0 inline-flex items-center gap-2"
+            className="bg-Findora-amber hover:bg-amber-500 text-vendora-navy font-bold px-6 py-3 rounded-xl transition-colors shrink-0 inline-flex items-center gap-2"
           >
             Join as a Vendor
             <ArrowRight className="w-4 h-4" />

@@ -21,7 +21,7 @@ export function MobileBottomNav() {
               key={to}
               to={to}
               className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${
-                active ? 'text-Findora-blue' : 'text-slate-500 hover:text-Findora-navy'
+                active ? 'text-vendora-blue' : 'text-slate-500 hover:text-vendora-navy'
               }`}
             >
               <Icon className="w-5 h-5" />

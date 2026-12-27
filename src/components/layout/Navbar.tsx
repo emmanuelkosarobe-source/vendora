@@ -23,13 +23,14 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-vendora-navy text-white shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 shrink-0 bg-white px-2.5 py-1 rounded-lg">
-          <img
-            src="/findora-logo.png"
-            alt="Findora"
-            className="h-8 sm:h-9 w-auto object-contain"
-          />
-        </Link>
+        <Link to="/" className="flex items-center gap-2 shrink-0 bg-white px-2 py-0.5 rounded-lg">
+  <img
+    src="/findora-logo.png"
+    alt="Findora"
+    className="h-11 sm:h-12 w-auto object-contain scale-110"
+  />
+</Link>
+
 
         <nav className="hidden md:flex items-center gap-6">
           {navLink('/', 'Home')}

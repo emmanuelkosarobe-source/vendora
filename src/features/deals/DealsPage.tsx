@@ -121,7 +121,7 @@ export function DealsPage() {
 
                   <Link
                     to={`/business/${deal.businesses?.slug ?? deal.business_id}`}
-                    className="mt-4 block text-center w-full bg-Findora-blue hover:opacity-90 text-white text-sm font-medium py-2 rounded-lg transition"
+                    className="mt-4 block text-center w-full bg-vendora-blue hover:opacity-90 text-white text-sm font-medium py-2 rounded-lg transition"
                   >
                     View Vendor
                   </Link>

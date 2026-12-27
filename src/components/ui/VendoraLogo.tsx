@@ -4,8 +4,8 @@ interface FindoraLogoProps {
 }
 
 export function FindoraLogo({ variant = 'light', showTagline = false }: FindoraLogoProps) {
-  const textColor = variant === 'light' ? 'text-white' : 'text-Findora-navy';
-  const markBg = variant === 'light' ? 'bg-white text-Findora-navy' : 'bg-Findora-navy text-white';
+  const textColor = variant === 'light' ? 'text-white' : 'text-vendora-navy';
+  const markBg = variant === 'light' ? 'bg-white text-vendora-navy' : 'bg-vendora-navy text-white';
 
   return (
     <div className="inline-flex items-center gap-2.5 select-none">

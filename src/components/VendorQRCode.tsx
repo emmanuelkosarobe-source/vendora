@@ -38,8 +38,8 @@ export function VendorQRCode({ businessName, slug }: VendorQRCodeProps) {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
       <div className="flex items-center gap-2 mb-4">
-        <QrCode className="w-5 h-5 text-Findora-blue" />
-        <h2 className="text-lg font-bold text-Findora-navy">Storefront QR Code</h2>
+        <QrCode className="w-5 h-5 text-vendora-blue" />
+        <h2 className="text-lg font-bold text-vendora-navy">Storefront QR Code</h2>
       </div>
 
       <div className="flex flex-col sm:flex-row items-center gap-6">
@@ -59,7 +59,7 @@ export function VendorQRCode({ businessName, slug }: VendorQRCodeProps) {
           <p className="text-sm text-slate-600">
             Print this QR code for your shop counter or share it on WhatsApp so
             UniPort students can scan and open{' '}
-            <span className="font-semibold text-Findora-navy">{businessName}</span>{' '}
+            <span className="font-semibold text-vendora-navy">{businessName}</span>{' '}
             instantly.
           </p>
 
@@ -71,7 +71,7 @@ export function VendorQRCode({ businessName, slug }: VendorQRCodeProps) {
             <button
               type="button"
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 bg-Findora-blue hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-vendora-blue hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm transition-colors cursor-pointer"
             >
               <Download className="w-4 h-4" /> Download PNG
             </button>
@@ -79,7 +79,7 @@ export function VendorQRCode({ businessName, slug }: VendorQRCodeProps) {
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-Findora-navy font-semibold px-4 py-2 rounded-xl text-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-vendora-navy font-semibold px-4 py-2 rounded-xl text-sm transition-colors cursor-pointer"
             >
               {copied ? (
                 <>
