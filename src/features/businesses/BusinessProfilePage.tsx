@@ -1,3 +1,4 @@
+import { BusinessReviews } from '../../components/BusinessReviews';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -243,6 +244,7 @@ export function BusinessProfilePage() {
             This business hasn&apos;t added any products or services yet. Use WhatsApp or Call above to ask about availability.
           </p>
         )}
+        <BusinessReviews businessId={business.id} />
       </div>
     </div>
   );
