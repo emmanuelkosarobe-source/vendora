@@ -1,6 +1,5 @@
-import { VendorQRCode } from '../../components/VendorQRCode';
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Store,
   Plus,
@@ -14,12 +13,21 @@ import {
   AlertCircle,
   Tag,
   MapPin,
+  Sparkles,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { formatNaira, slugify, UNIPORT_AREAS } from '../../lib/utils';
 import { useAuth } from '../auth/AuthContext';
 import { ImageUpload } from '../../components/ImageUpload';
+import { VendorQRCode } from '../../components/VendorQRCode';
+import { UpgradePromptBanner } from '../pricing/UpgradePromptBanner';
 import type { Business, Category, Product } from '../../types/database';
+
+const PLAN_PRODUCT_LIMITS: Record<string, number> = {
+  free: 5,
+  growth: 25,
+  premium: Infinity,
+};
 
 interface Deal {
   id: string;
@@ -34,9 +42,17 @@ interface Deal {
   created_at: string;
 }
 
+type BusinessWithPlan = Business & {
+  logo_url?: string | null;
+  banner_url?: string | null;
+  google_maps_url?: string | null;
+  plan?: string | null;
+};
+
 export function OwnerDashboard() {
   const { user } = useAuth();
-  const [business, setBusiness] = useState<Business | null>(null);
+  const navigate = useNavigate();
+  const [business, setBusiness] = useState<BusinessWithPlan | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [deals, setDeals] = useState<Deal[]>([]);
@@ -88,11 +104,7 @@ export function OwnerDashboard() {
     }
 
     if (bizRes.data) {
-      const b = bizRes.data as Business & {
-        logo_url?: string | null;
-        banner_url?: string | null;
-        google_maps_url?: string | null;
-      };
+      const b = bizRes.data as BusinessWithPlan;
       setBusiness(b);
       setName(b.name);
       setCategoryId(b.category_id);
@@ -128,6 +140,10 @@ export function OwnerDashboard() {
   useEffect(() => {
     loadData();
   }, [user]);
+
+  const currentPlan = (business?.plan || 'free').toLowerCase();
+  const maxProducts = PLAN_PRODUCT_LIMITS[currentPlan] ?? 5;
+  const atProductLimit = products.length >= maxProducts;
 
   const handleSaveBusiness = async (e: FormEvent) => {
     e.preventDefault();
@@ -189,6 +205,12 @@ export function OwnerDashboard() {
     e.preventDefault();
     if (!business) return;
     setError(null);
+
+    if (products.length >= maxProducts) {
+      navigate(`/pricing?reason=product_limit&plan=${currentPlan}`);
+      return;
+    }
+
     const priceNum = Number(pPrice);
     if (isNaN(priceNum) || priceNum < 0) {
       setError('Please enter a valid price.');
@@ -306,7 +328,14 @@ export function OwnerDashboard() {
         </div>
 
         {business && (
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/pricing"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase px-3 py-1.5 rounded-full bg-blue-50 text-vendora-blue border border-blue-200 hover:bg-blue-100 transition-colors"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              {currentPlan} Plan
+            </Link>
             <span
               className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full ${
                 business.status === 'approved'
@@ -330,6 +359,9 @@ export function OwnerDashboard() {
           </div>
         )}
       </div>
+
+      {/* Occasional Upgrade Banner (3-day cooldown after dismiss) */}
+      {business && <UpgradePromptBanner plan={business.plan} />}
 
       {/* Real Analytics Cards */}
       {business && (
@@ -706,61 +738,91 @@ export function OwnerDashboard() {
       {/* Products & Services Manager */}
       {business && (
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
-          <h2 className="text-lg font-bold text-vendora-navy">Products & Services</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-bold text-vendora-navy">Products & Services</h2>
+            <span
+              className={`text-xs font-bold px-3 py-1 rounded-full ${
+                atProductLimit
+                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                  : 'bg-slate-100 text-slate-600'
+              }`}
+            >
+              {products.length} / {maxProducts === Infinity ? '∞' : maxProducts} used
+            </span>
+          </div>
 
-          <form onSubmit={handleAddProduct} className="space-y-4 pb-5 border-b border-slate-100">
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-              <input
-                type="text"
-                required
-                value={pName}
-                onChange={(e) => setPName(e.target.value)}
-                placeholder="Item name (e.g. Jollof Rice Combo)"
-                className="sm:col-span-4 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-              />
-              <input
-                type="number"
-                required
-                min="0"
-                value={pPrice}
-                onChange={(e) => setPPrice(e.target.value)}
-                placeholder="Price (₦)"
-                className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-              />
-              <select
-                value={pType}
-                onChange={(e) => setPType(e.target.value as 'product' | 'service')}
-                className="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+          {atProductLimit ? (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-amber-50 border border-amber-200">
+              <div className="text-sm text-amber-900">
+                <p className="font-bold">You&apos;ve reached your {currentPlan} plan product limit.</p>
+                <p className="text-xs text-amber-800 mt-0.5">
+                  Upgrade your plan to list more products and reach more customers around UniPort.
+                </p>
+              </div>
+              <Link
+                to={`/pricing?reason=product_limit&plan=${currentPlan}`}
+                style={{ backgroundColor: '#F59E0B', color: '#0A2540' }}
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl hover:opacity-90 transition-opacity shrink-0"
               >
-                <option value="product">Product</option>
-                <option value="service">Service</option>
-              </select>
-              <input
-                type="text"
-                value={pDesc}
-                onChange={(e) => setPDesc(e.target.value)}
-                placeholder="Short note (optional)"
-                className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-              />
-              <button
-                type="submit"
-                style={{ backgroundColor: '#10B981' }}
-                className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 hover:opacity-90 text-white font-semibold py-2 rounded-xl text-sm transition-opacity cursor-pointer"
-              >
-                <Plus className="w-4 h-4" /> Add
-              </button>
+                <Sparkles className="w-3.5 h-3.5" />
+                Upgrade Plan
+              </Link>
             </div>
+          ) : (
+            <form onSubmit={handleAddProduct} className="space-y-4 pb-5 border-b border-slate-100">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <input
+                  type="text"
+                  required
+                  value={pName}
+                  onChange={(e) => setPName(e.target.value)}
+                  placeholder="Item name (e.g. Jollof Rice Combo)"
+                  className="sm:col-span-4 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                />
+                <input
+                  type="number"
+                  required
+                  min="0"
+                  value={pPrice}
+                  onChange={(e) => setPPrice(e.target.value)}
+                  placeholder="Price (₦)"
+                  className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                />
+                <select
+                  value={pType}
+                  onChange={(e) => setPType(e.target.value as 'product' | 'service')}
+                  className="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                >
+                  <option value="product">Product</option>
+                  <option value="service">Service</option>
+                </select>
+                <input
+                  type="text"
+                  value={pDesc}
+                  onChange={(e) => setPDesc(e.target.value)}
+                  placeholder="Short note (optional)"
+                  className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                />
+                <button
+                  type="submit"
+                  style={{ backgroundColor: '#10B981' }}
+                  className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 hover:opacity-90 text-white font-semibold py-2 rounded-xl text-sm transition-opacity cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" /> Add
+                </button>
+              </div>
 
-            <div className="max-w-xs">
-              <ImageUpload
-                label="Product Photo (Optional)"
-                folder="banners"
-                value={pImageUrl}
-                onChange={(url) => setPImageUrl(url)}
-                aspect="square"
-              />
-            </div>
-          </form>
+              <div className="max-w-xs">
+                <ImageUpload
+                  label="Product Photo (Optional)"
+                  folder="banners"
+                  value={pImageUrl}
+                  onChange={(url) => setPImageUrl(url)}
+                  aspect="square"
+                />
+              </div>
+            </form>
+          )}
 
           {products.length > 0 ? (
             <div className="divide-y divide-slate-100">

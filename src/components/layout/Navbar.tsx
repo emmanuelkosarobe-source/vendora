@@ -41,6 +41,7 @@ export function Navbar() {
           {navLink('/', 'Home')}
           {navLink('/search', 'Search')}
           {navLink('/deals', 'Deals')}
+          {navLink('/pricing', 'Pricing')}
           {profile?.role === 'business_owner' && (
             <Link
               to="/owner"
