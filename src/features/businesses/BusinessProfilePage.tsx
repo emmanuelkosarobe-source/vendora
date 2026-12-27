@@ -184,47 +184,59 @@ export function BusinessProfilePage() {
 
         {products.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {products.map((item) => (
-              <div
-                key={item.id}
-                className="rounded-xl border border-slate-200 p-4 flex flex-col justify-between bg-slate-50/50"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-bold text-vendora-navy">{item.name}</h3>
-                    <span
-                      className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
-                        item.is_available
-                          ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-slate-200 text-slate-600'
-                      }`}
-                    >
-                      {item.is_available ? 'Available' : 'Out of stock'}
-                    </span>
-                  </div>
-                  {item.description && (
-                    <p className="text-xs text-slate-600 mt-1.5 line-clamp-2">{item.description}</p>
+            {products.map((item) => {
+              const imgUrl = (item as Product & { image_url?: string | null }).image_url;
+              return (
+                <div
+                  key={item.id}
+                  className="rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between bg-slate-50/50"
+                >
+                  {imgUrl && (
+                    <img
+                      src={imgUrl}
+                      alt={item.name}
+                      className="w-full h-44 object-cover border-b border-slate-200"
+                    />
                   )}
+                  <div className="p-4 flex flex-col justify-between flex-1">
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-bold text-vendora-navy">{item.name}</h3>
+                        <span
+                          className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full shrink-0 ${
+                            item.is_available
+                              ? 'bg-emerald-50 text-emerald-700'
+                              : 'bg-slate-200 text-slate-600'
+                          }`}
+                        >
+                          {item.is_available ? 'Available' : 'Out of stock'}
+                        </span>
+                      </div>
+                      {item.description && (
+                        <p className="text-xs text-slate-600 mt-1.5 line-clamp-2">{item.description}</p>
+                      )}
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between">
+                      <span className="text-base font-extrabold text-vendora-blue">
+                        {formatNaira(item.price)}
+                      </span>
+                      <a
+                        href={buildWhatsAppLink(
+                          business.whatsapp,
+                          `Hello ${business.name}, I'm interested in "${item.name}" (${formatNaira(item.price)}) from Vendora.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackEvent(business.id, 'product_view', item.id)}
+                        className="text-xs font-semibold text-vendora-emerald hover:underline"
+                      >
+                        Enquire →
+                      </a>
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between">
-                  <span className="text-base font-extrabold text-vendora-blue">
-                    {formatNaira(item.price)}
-                  </span>
-                  <a
-                    href={buildWhatsAppLink(
-                      business.whatsapp,
-                      `Hello ${business.name}, I'm interested in "${item.name}" (${formatNaira(item.price)}) from Vendora.`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent(business.id, 'product_view', item.id)}
-                    className="text-xs font-semibold text-vendora-emerald hover:underline"
-                  >
-                    Enquire →
-                  </a>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <p className="text-sm text-slate-500">
