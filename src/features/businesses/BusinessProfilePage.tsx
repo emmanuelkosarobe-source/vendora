@@ -20,15 +20,17 @@ import { trackEvent } from '../../lib/analytics';
 import { buildWhatsAppLink, formatNaira } from '../../lib/utils';
 import type { Business, Product } from '../../types/database';
 
-type BusinessWithMap = Business & {
+type BusinessWithMedia = Business & {
   google_maps_url?: string | null;
   owner_id?: string | null;
+  logo_url?: string | null;
+  banner_url?: string | null;
 };
 
 export function BusinessProfilePage() {
   const { slug } = useParams<{ slug: string }>();
   const { user, profile } = useAuth();
-  const [business, setBusiness] = useState<BusinessWithMap | null>(null);
+  const [business, setBusiness] = useState<BusinessWithMedia | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
@@ -44,7 +46,7 @@ export function BusinessProfilePage() {
         .single();
 
       if (biz) {
-        setBusiness(biz as BusinessWithMap);
+        setBusiness(biz as BusinessWithMedia);
         trackEvent(biz.id, 'profile_view');
 
         const { data: items } = await supabase
@@ -81,7 +83,7 @@ export function BusinessProfilePage() {
   if (loading) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-12">
-        <div className="h-56 bg-white rounded-2xl border border-slate-200 animate-pulse mb-6" />
+        <div className="h-64 bg-white rounded-2xl border border-slate-200 animate-pulse mb-6" />
         <div className="h-40 bg-white rounded-2xl border border-slate-200 animate-pulse" />
       </div>
     );
@@ -123,7 +125,7 @@ export function BusinessProfilePage() {
   const isAdmin = profile?.role === 'admin';
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 pb-24">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/search"
@@ -157,36 +159,46 @@ export function BusinessProfilePage() {
         </div>
       </div>
 
-      {/* Header Card */}
+      {/* Header Card with Facebook-style Cover Banner & Overlapping Logo */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        {/* Cover Banner */}
         <div
-          style={{ backgroundColor: business.is_featured ? '#F59E0B' : '#1D64EC' }}
-          className="h-3"
-        />
-        <div className="p-6 sm:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">
-                  {business.name}
-                </h1>
-                {business.is_verified && (
-                  <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    Verified
-                  </span>
-                )}
-              </div>
-              <p className="text-sm font-medium text-slate-500 mt-1">
-                {business.category?.name || 'Local Business'}
-              </p>
-              <p className="text-sm text-slate-600 mt-2 inline-flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-[#1D64EC] shrink-0" />
-                {business.address}, {business.area}, {business.city}
-              </p>
+          className="relative h-48 sm:h-64 w-full"
+          style={{
+            background: business.is_featured
+              ? 'linear-gradient(135deg, #0A2540 0%, #1D64EC 60%, #F59E0B 100%)'
+              : 'linear-gradient(135deg, #0A2540 0%, #1D64EC 100%)',
+          }}
+        >
+          {business.banner_url && (
+            <img
+              src={business.banner_url}
+              alt={`${business.name} cover`}
+              className="w-full h-full object-cover"
+            />
+          )}
+          {/* Subtle bottom gradient for polish */}
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
+        </div>
+
+        <div className="px-6 sm:px-8 pb-6 sm:pb-8">
+          {/* Overlapping Logo + Quick Action Buttons */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14 sm:-mt-16 mb-4 relative z-10">
+            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl border-4 border-white bg-white shadow-md overflow-hidden flex items-center justify-center shrink-0">
+              {business.logo_url ? (
+                <img
+                  src={business.logo_url}
+                  alt={`${business.name} logo`}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-blue-50 flex items-center justify-center text-[#1D64EC]">
+                  <Store className="w-12 h-12" />
+                </div>
+              )}
             </div>
 
-            <div className="flex items-center gap-2 self-start">
+            <div className="flex items-center gap-2 self-start sm:self-end">
               {hasMapLink && (
                 <a
                   href={mapsLink}
@@ -208,6 +220,28 @@ export function BusinessProfilePage() {
                 {copied ? 'Link Copied' : 'Share'}
               </button>
             </div>
+          </div>
+
+          {/* Business Title & Details */}
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">
+                {business.name}
+              </h1>
+              {business.is_verified && (
+                <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Verified
+                </span>
+              )}
+            </div>
+            <p className="text-sm font-medium text-slate-500 mt-1">
+              {business.category?.name || 'Local Business'}
+            </p>
+            <p className="text-sm text-slate-600 mt-2 inline-flex items-center gap-1.5">
+              <MapPin className="w-4 h-4 text-[#1D64EC] shrink-0" />
+              {business.address}, {business.area}, {business.city}
+            </p>
           </div>
 
           <p className="text-sm sm:text-base text-slate-700 mt-5 leading-relaxed">
@@ -275,7 +309,7 @@ export function BusinessProfilePage() {
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
         <div className="flex items-center gap-2 mb-6">
           <ShoppingBag className="w-5 h-5 text-[#1D64EC]" />
-          <h2 className="text-xl font-bold text-[#0A2540]">Products & Services</h2>
+          <h2 className="text-xl font-bold text-[#0A2540]">Products &amp; Services</h2>
         </div>
 
         {products.length > 0 ? (
