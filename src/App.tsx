@@ -4,6 +4,7 @@ import { AuthProvider } from './features/auth/AuthContext';
 import { Navbar } from './components/layout/Navbar';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { Footer } from './components/layout/Footer';
+import { ScrollToTop } from './components/layout/ScrollToTop';
 import { ProtectedRoute } from './components/guards/ProtectedRoute';
 import { AuthPage } from './features/auth/AuthPage';
 import { HomePage } from './features/discovery/HomePage';
@@ -34,7 +35,8 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <BrowserRouter>
-          <div className="min-h-screen flex flex-col bg-Findora-soft text-vendora-navy">
+          <ScrollToTop />
+          <div className="min-h-screen flex flex-col bg-vendora-soft text-vendora-navy">
             <Navbar />
             <main className="flex-1">
               <Routes>

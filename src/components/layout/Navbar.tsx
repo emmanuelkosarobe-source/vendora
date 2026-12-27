@@ -25,15 +25,15 @@ export function Navbar() {
       style={{ backgroundColor: '#0A2540' }}
       className="sticky top-0 z-40 text-white shadow-md"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <Link
           to="/"
-          className="flex items-center shrink-0 bg-white rounded-lg overflow-hidden px-1"
+          className="flex items-center shrink-0 bg-white rounded-xl shadow-sm px-4 py-1.5 hover:shadow-md transition-shadow overflow-hidden"
         >
           <img
-            src="/findora-logo.png"
+            src="/findora-logo-color.png"
             alt="Findora"
-            className="h-12 sm:h-14 w-auto object-contain scale-125"
+            className="h-11 sm:h-12 w-auto object-contain scale-125"
           />
         </Link>
 

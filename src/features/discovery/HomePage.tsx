@@ -7,31 +7,11 @@ import {
   Star,
   ArrowRight,
   Store,
-  Utensils,
-  Shirt,
-  Laptop,
-  Sparkles,
-  Camera,
-  Palette,
-  ShoppingBag,
-  GraduationCap,
-  Calendar,
 } from 'lucide-react';
+import { getCategoryIcon } from '../../lib/categoryIcons';
 import { supabase } from '../../lib/supabase';
 import { UNIPORT_AREAS } from '../../lib/utils';
 import type { Business, Category } from '../../types/database';
-
-const ICON_MAP: Record<string, typeof Store> = {
-  utensils: Utensils,
-  shirt: Shirt,
-  sparkles: Sparkles,
-  laptop: Laptop,
-  palette: Palette,
-  camera: Camera,
-  'shopping-bag': ShoppingBag,
-  'graduation-cap': GraduationCap,
-  calendar: Calendar,
-};
 
 export function HomePage() {
   const [query, setQuery] = useState('');
@@ -126,7 +106,8 @@ export function HomePage() {
 
               <button
                 type="submit"
-                className="bg-vendora-blue hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors cursor-pointer shrink-0"
+                style={{ backgroundColor: '#1D64EC' }}
+                className="hover:opacity-90 text-white font-semibold px-6 py-3 rounded-xl transition-opacity cursor-pointer shrink-0"
               >
                 Search
               </button>
@@ -151,14 +132,14 @@ export function HomePage() {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           {categories.map((cat) => {
-            const Icon = (cat.icon && ICON_MAP[cat.icon]) || Store;
+            const Icon = getCategoryIcon(cat.name);
             return (
               <Link
                 key={cat.id}
                 to={`/search?category=${cat.slug}`}
                 className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-vendora-blue/40 transition-all group"
               >
-                <div className="w-10 h-10 rounded-xl bg-Findora-soft text-vendora-blue flex items-center justify-center mb-3 group-hover:bg-vendora-blue group-hover:text-white transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-vendora-soft text-vendora-blue flex items-center justify-center mb-3 group-hover:bg-vendora-blue group-hover:text-white transition-colors">
                   <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-sm font-bold text-vendora-navy">{cat.name}</h3>
@@ -201,14 +182,14 @@ export function HomePage() {
                 to={`/business/${biz.slug}`}
                 className="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col"
               >
-                <div className={`h-2 ${biz.is_featured ? 'bg-Findora-amber' : 'bg-vendora-blue'}`} />
+                <div className={`h-2 ${biz.is_featured ? 'bg-vendora-amber' : 'bg-vendora-blue'}`} />
                 <div className="p-5 flex-1 flex flex-col">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <h3 className="text-lg font-bold text-vendora-navy flex items-center gap-1.5">
                         {biz.name}
                         {biz.is_verified && (
-                          <CheckCircle2 className="w-4 h-4 text-Findora-emerald shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-vendora-emerald shrink-0" />
                         )}
                       </h3>
                       <p className="text-xs font-medium text-slate-500 mt-0.5">
@@ -244,7 +225,8 @@ export function HomePage() {
             </p>
             <Link
               to="/auth?mode=business"
-              className="inline-flex items-center gap-2 mt-5 bg-vendora-blue hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
+              style={{ backgroundColor: '#1D64EC' }}
+              className="inline-flex items-center gap-2 mt-5 hover:opacity-90 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-opacity"
             >
               List Your Business Free
               <ArrowRight className="w-4 h-4" />
@@ -255,7 +237,10 @@ export function HomePage() {
 
       {/* Business Owner CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-vendora-navy rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div
+          style={{ backgroundColor: '#0A2540' }}
+          className="rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+        >
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold">
               Own a business in Port Harcourt?
@@ -266,7 +251,7 @@ export function HomePage() {
           </div>
           <Link
             to="/auth?mode=business"
-            className="bg-Findora-amber hover:bg-amber-500 text-vendora-navy font-bold px-6 py-3 rounded-xl transition-colors shrink-0 inline-flex items-center gap-2"
+            className="bg-vendora-amber hover:bg-amber-500 text-vendora-navy font-bold px-6 py-3 rounded-xl transition-colors shrink-0 inline-flex items-center gap-2"
           >
             Join as a Vendor
             <ArrowRight className="w-4 h-4" />

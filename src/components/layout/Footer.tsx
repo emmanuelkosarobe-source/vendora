@@ -9,16 +9,14 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <Link
-              to="/"
-              className="inline-flex items-center bg-white rounded-lg overflow-hidden px-2 py-0.5"
-            >
-              <img
-                src="/findora-logo.png"
-                alt="Findora"
-                className="h-12 sm:h-14 w-auto object-contain scale-125"
-              />
-            </Link>
+            <Link to="/" className="inline-flex items-center">
+  <img
+    src="/findora-logo.png"
+    alt="Findora"
+    className="h-12 sm:h-14 w-auto object-contain"
+  />
+</Link>
+
 
             <p className="text-sm text-blue-200/90 mt-4 max-w-xs leading-relaxed">
               Connecting customers with trusted local businesses, products, and services across UniPort, Choba, and Port Harcourt.
