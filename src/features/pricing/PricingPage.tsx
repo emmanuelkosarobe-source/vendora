@@ -88,7 +88,7 @@ export function PricingPage() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
-  const handleUpgrade = async (plan: Plan) => {
+  const handleUpgrade = (plan: Plan) => {
     setError(null);
     setSuccess(null);
 
@@ -115,48 +115,55 @@ export function PricingPage() {
 
     setProcessingPlan(plan.id);
 
-    const handler = window.PaystackPop.setup({
-      key: publicKey,
-      email: user.email,
-      amount: plan.priceNaira * 100, // kobo
-      currency: 'NGN',
-      ref: `FND-${plan.id.toUpperCase()}-${Date.now()}`,
-      metadata: {
-        user_id: user.id,
-        plan: plan.id,
-        full_name: profile?.full_name || '',
-      },
-      callback: async (response) => {
-        try {
-          const { error: updErr } = await supabase
-            .from('businesses')
-            .update({
-              plan: plan.id,
-              is_featured: plan.id === 'premium',
-              plan_updated_at: new Date().toISOString(),
-            })
-            .eq('owner_id', user.id);
+    try {
+      const handler = window.PaystackPop.setup({
+        key: publicKey.trim(),
+        email: user.email,
+        amount: plan.priceNaira * 100, // kobo
+        currency: 'NGN',
+        ref: `FND-${plan.id.toUpperCase()}-${Date.now()}`,
+        metadata: {
+          user_id: user.id,
+          plan: plan.id,
+          full_name: profile?.full_name || '',
+        },
+        callback: function (response) {
+          void (async () => {
+            try {
+              const { error: updErr } = await supabase
+                .from('businesses')
+                .update({
+                  plan: plan.id,
+                  is_featured: plan.id === 'premium',
+                  plan_updated_at: new Date().toISOString(),
+                })
+                .eq('owner_id', user.id);
 
-          if (updErr) throw updErr;
+              if (updErr) throw updErr;
 
-          setSuccess(
-            `Payment successful (${response.reference})! Your business is now on the ${plan.name} plan.`
-          );
-        } catch (err: any) {
-          setError(
-            err.message ||
-              `Payment received (${response.reference}), but we couldn't update your plan automatically.`
-          );
-        } finally {
+              setSuccess(
+                `Payment successful (${response.reference})! Your business is now on the ${plan.name} plan.`
+              );
+            } catch (err: any) {
+              setError(
+                err.message ||
+                  `Payment received (${response.reference}), but we couldn't update your plan automatically.`
+              );
+            } finally {
+              setProcessingPlan(null);
+            }
+          })();
+        },
+        onClose: () => {
           setProcessingPlan(null);
-        }
-      },
-      onClose: () => {
-        setProcessingPlan(null);
-      },
-    });
+        },
+      });
 
-    handler.openIframe();
+      handler.openIframe();
+    } catch (err: any) {
+      setError(err.message || 'Could not launch Paystack checkout. Please try again.');
+      setProcessingPlan(null);
+    }
   };
 
   return (
