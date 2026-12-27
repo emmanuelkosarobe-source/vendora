@@ -14,6 +14,8 @@ import {
   Tag,
   MapPin,
   Sparkles,
+  Package,
+  LayoutDashboard,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { formatNaira, slugify, UNIPORT_AREAS } from '../../lib/utils';
@@ -28,6 +30,8 @@ const PLAN_PRODUCT_LIMITS: Record<string, number> = {
   growth: 25,
   premium: Infinity,
 };
+
+type TabId = 'overview' | 'products' | 'deals' | 'profile';
 
 interface Deal {
   id: string;
@@ -52,6 +56,7 @@ type BusinessWithPlan = Business & {
 export function OwnerDashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [business, setBusiness] = useState<BusinessWithPlan | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
@@ -133,6 +138,8 @@ export function OwnerDashboard() {
           calls: evtRes.data.filter((e) => e.event_type === 'call_click').length,
         });
       }
+    } else {
+      setActiveTab('profile');
     }
     setLoading(false);
   };
@@ -205,6 +212,7 @@ export function OwnerDashboard() {
     e.preventDefault();
     if (!business) return;
     setError(null);
+    setSuccess(null);
 
     if (products.length >= maxProducts) {
       navigate(`/pricing?reason=product_limit&plan=${currentPlan}`);
@@ -234,6 +242,7 @@ export function OwnerDashboard() {
       setPPrice('');
       setPDesc('');
       setPImageUrl('');
+      setSuccess('Product added to your storefront!');
       await loadData();
     }
   };
@@ -316,83 +325,92 @@ export function OwnerDashboard() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 space-y-6">
+      {/* Header */}
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-vendora-navy">
-            Business Dashboard
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">
+            {business ? business.name : 'Set Up Your Business'}
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Manage your Findora storefront, products, deals, and real customer engagement.
-          </p>
+          <div className="flex flex-wrap items-center gap-2 mt-2">
+            {business && (
+              <>
+                <Link
+                  to="/pricing"
+                  className="inline-flex items-center gap-1 text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-blue-50 text-[#1D64EC] border border-blue-200 hover:bg-blue-100"
+                >
+                  <Sparkles className="w-3 h-3" />
+                  {currentPlan} Plan
+                </Link>
+                <span
+                  className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase px-2.5 py-1 rounded-full ${
+                    business.status === 'approved'
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      : 'bg-amber-50 text-amber-700 border border-amber-200'
+                  }`}
+                >
+                  {business.status === 'approved' ? (
+                    <CheckCircle2 className="w-3 h-3" />
+                  ) : (
+                    <Clock className="w-3 h-3" />
+                  )}
+                  {business.status}
+                </span>
+                <Link
+                  to={`/business/${business.slug}`}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D64EC] hover:underline ml-1"
+                >
+                  View Storefront <ExternalLink className="w-3.5 h-3.5" />
+                </Link>
+              </>
+            )}
+          </div>
         </div>
 
         {business && (
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to="/pricing"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase px-3 py-1.5 rounded-full bg-blue-50 text-vendora-blue border border-blue-200 hover:bg-blue-100 transition-colors"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              {currentPlan} Plan
-            </Link>
-            <span
-              className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full ${
-                business.status === 'approved'
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                  : 'bg-amber-50 text-amber-700 border border-amber-200'
-              }`}
-            >
-              {business.status === 'approved' ? (
-                <CheckCircle2 className="w-3.5 h-3.5" />
-              ) : (
-                <Clock className="w-3.5 h-3.5" />
-              )}
-              {business.status.toUpperCase()}
-            </span>
-            <Link
-              to={`/business/${business.slug}`}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-vendora-blue hover:underline"
-            >
-              View Public Page <ExternalLink className="w-4 h-4" />
-            </Link>
-          </div>
+          <button
+            type="button"
+            onClick={() => setActiveTab('products')}
+            style={{ backgroundColor: '#10B981' }}
+            className="inline-flex items-center justify-center gap-1.5 text-white font-bold px-5 py-2.5 rounded-xl text-sm hover:opacity-90 transition-opacity cursor-pointer shrink-0 shadow-sm"
+          >
+            <Plus className="w-4 h-4" />
+            Post Product
+          </button>
         )}
       </div>
 
-      {/* Occasional Upgrade Banner (3-day cooldown after dismiss) */}
+      {/* Occasional Upgrade Banner */}
       {business && <UpgradePromptBanner plan={business.plan} />}
 
-      {/* Real Analytics Cards */}
+      {/* Navigation Tabs */}
       {business && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
-              <span>Profile Views</span>
-              <Eye className="w-4 h-4 text-vendora-blue" />
-            </div>
-            <p className="text-3xl font-extrabold text-vendora-navy mt-2">{stats.views}</p>
-          </div>
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
-              <span>WhatsApp Clicks</span>
-              <MessageCircle className="w-4 h-4 text-emerald-600" />
-            </div>
-            <p className="text-3xl font-extrabold text-vendora-navy mt-2">{stats.whatsapp}</p>
-          </div>
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
-              <span>Phone Calls</span>
-              <Phone className="w-4 h-4 text-amber-500" />
-            </div>
-            <p className="text-3xl font-extrabold text-vendora-navy mt-2">{stats.calls}</p>
-          </div>
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          {[
+            { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+            { id: 'products', label: `Products (${products.length})`, icon: Package },
+            { id: 'deals', label: `Deals (${deals.length})`, icon: Tag },
+            { id: 'profile', label: 'Store Profile', icon: Store },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id as TabId)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#0A2540] text-white shadow-sm'
+                    : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
-      )}
-
-      {/* Storefront QR Code */}
-      {business && (
-        <VendorQRCode businessName={business.name} slug={business.slug} />
       )}
 
       {error && (
@@ -409,180 +427,189 @@ export function OwnerDashboard() {
         </div>
       )}
 
-      {/* Business Profile Form */}
-      <form
-        onSubmit={handleSaveBusiness}
-        className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4"
-      >
-        <div className="flex items-center gap-2 mb-2">
-          <Store className="w-5 h-5 text-vendora-blue" />
-          <h2 className="text-lg font-bold text-vendora-navy">
-            {business ? 'Edit Business Profile' : 'Register Your Business'}
-          </h2>
-        </div>
-
-        {/* Image Uploads */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-4 border-b border-slate-100">
-          <ImageUpload
-            label="Business Logo"
-            folder="logos"
-            value={logoUrl}
-            onChange={(url) => setLogoUrl(url)}
-            aspect="square"
-          />
-          <ImageUpload
-            label="Cover Banner"
-            folder="banners"
-            value={bannerUrl}
-            onChange={(url) => setBannerUrl(url)}
-            aspect="wide"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Business Name</label>
-            <input
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Bella Bites Restaurant"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-            />
+      {/* TAB 1: OVERVIEW */}
+      {business && activeTab === 'overview' && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
+                <span>Profile Views</span>
+                <Eye className="w-4 h-4 text-[#1D64EC]" />
+              </div>
+              <p className="text-3xl font-extrabold text-[#0A2540] mt-2">{stats.views}</p>
+            </div>
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
+                <span>WhatsApp Clicks</span>
+                <MessageCircle className="w-4 h-4 text-[#10B981]" />
+              </div>
+              <p className="text-3xl font-extrabold text-[#0A2540] mt-2">{stats.whatsapp}</p>
+            </div>
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
+                <span>Phone Calls</span>
+                <Phone className="w-4 h-4 text-[#F59E0B]" />
+              </div>
+              <p className="text-3xl font-extrabold text-[#0A2540] mt-2">{stats.calls}</p>
+            </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Category</label>
-            <select
-              value={categoryId}
-              onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+          <VendorQRCode businessName={business.name} slug={business.slug} />
+        </div>
+      )}
+
+      {/* TAB 2: PRODUCTS */}
+      {business && activeTab === 'products' && (
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-bold text-[#0A2540]">Products & Services</h2>
+              <p className="text-xs text-slate-500">Add items customers can browse on your storefront.</p>
+            </div>
+            <span
+              className={`text-xs font-bold px-3 py-1 rounded-full ${
+                atProductLimit
+                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                  : 'bg-slate-100 text-slate-600'
+              }`}
             >
-              {categories.map((cat) => (
-                <option key={cat.id} value={cat.id}>
-                  {cat.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
-            <input
-              type="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="08012345678"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">WhatsApp Number</label>
-            <input
-              type="tel"
-              required
-              value={whatsapp}
-              onChange={(e) => setWhatsapp(e.target.value)}
-              placeholder="08012345678"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Area</label>
-            <select
-              value={area}
-              onChange={(e) => setArea(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-            >
-              {UNIPORT_AREAS.filter((a) => a !== 'All Locations').map((loc) => (
-                <option key={loc} value={loc}>
-                  {loc}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Street Address</label>
-            <input
-              type="text"
-              required
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              placeholder="e.g. Along East-West Road, Choba"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-vendora-blue" />
-              Google Maps Link (Optional)
+              {products.length} / {maxProducts === Infinity ? '∞' : maxProducts} used
             </span>
-          </label>
-          <input
-            type="url"
-            value={googleMapsUrl}
-            onChange={(e) => setGoogleMapsUrl(e.target.value)}
-            placeholder="https://maps.app.goo.gl/..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-          />
-          <p className="text-xs text-slate-500 mt-1">
-            Open Google Maps, pin your exact shop location, tap Share → Copy link, and paste it here.
-          </p>
+          </div>
+
+          {atProductLimit ? (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-amber-50 border border-amber-200">
+              <div className="text-sm text-amber-900">
+                <p className="font-bold">You&apos;ve reached your {currentPlan} plan product limit.</p>
+                <p className="text-xs text-amber-800 mt-0.5">
+                  Upgrade your plan to list more products and reach more customers around UniPort.
+                </p>
+              </div>
+              <Link
+                to={`/pricing?reason=product_limit&plan=${currentPlan}`}
+                style={{ backgroundColor: '#F59E0B', color: '#0A2540' }}
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl hover:opacity-90 transition-opacity shrink-0"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                Upgrade Plan
+              </Link>
+            </div>
+          ) : (
+            <form onSubmit={handleAddProduct} className="space-y-4 pb-6 border-b border-slate-100">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <input
+                  type="text"
+                  required
+                  value={pName}
+                  onChange={(e) => setPName(e.target.value)}
+                  placeholder="Item name (e.g. Jollof Rice Combo)"
+                  className="sm:col-span-4 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                />
+                <input
+                  type="number"
+                  required
+                  min="0"
+                  value={pPrice}
+                  onChange={(e) => setPPrice(e.target.value)}
+                  placeholder="Price (₦)"
+                  className="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                />
+                <select
+                  value={pType}
+                  onChange={(e) => setPType(e.target.value as 'product' | 'service')}
+                  className="sm:col-span-2 px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                >
+                  <option value="product">Product</option>
+                  <option value="service">Service</option>
+                </select>
+                <input
+                  type="text"
+                  value={pDesc}
+                  onChange={(e) => setPDesc(e.target.value)}
+                  placeholder="Short note (optional)"
+                  className="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                />
+                <button
+                  type="submit"
+                  style={{ backgroundColor: '#10B981' }}
+                  className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 hover:opacity-90 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" /> Post
+                </button>
+              </div>
+
+              <div className="max-w-xs">
+                <ImageUpload
+                  label="Product Photo (Optional)"
+                  folder="banners"
+                  value={pImageUrl}
+                  onChange={(url) => setPImageUrl(url)}
+                  aspect="square"
+                />
+              </div>
+            </form>
+          )}
+
+          {products.length > 0 ? (
+            <div className="divide-y divide-slate-100">
+              {products.map((item) => {
+                const imgUrl = (item as Product & { image_url?: string | null }).image_url;
+                return (
+                  <div key={item.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      {imgUrl && (
+                        <img
+                          src={imgUrl}
+                          alt={item.name}
+                          className="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0"
+                        />
+                      )}
+                      <div>
+                        <p className="font-bold text-[#0A2540] text-sm">{item.name}</p>
+                        <p className="text-xs text-slate-500">
+                          {formatNaira(item.price)} • {item.type}
+                          {item.description ? ` — ${item.description}` : ''}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => toggleAvailability(item)}
+                        className={`text-xs font-semibold px-3 py-1 rounded-full cursor-pointer transition-colors ${
+                          item.is_available
+                            ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                            : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
+                        }`}
+                      >
+                        {item.is_available ? 'In Stock' : 'Out of Stock'}
+                      </button>
+                      <button
+                        onClick={() => deleteProduct(item.id)}
+                        title="Delete item"
+                        className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500">No products or services added yet.</p>
+          )}
         </div>
+      )}
 
-        <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">Short Description</label>
-          <input
-            type="text"
-            required
-            maxLength={140}
-            value={shortDesc}
-            onChange={(e) => setShortDesc(e.target.value)}
-            placeholder="One sentence summarizing what you offer..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1">
-            Full Description (Optional)
-          </label>
-          <textarea
-            rows={3}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Share more about your business, opening hours, delivery options..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-          />
-        </div>
-
-        <button
-          type="submit"
-          disabled={saving}
-          style={{ backgroundColor: '#1D64EC' }}
-          className="hover:opacity-90 disabled:opacity-60 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-opacity cursor-pointer"
-        >
-          {saving ? 'Saving...' : business ? 'Save Changes' : 'Submit Business for Approval'}
-        </button>
-      </form>
-
-      {/* Today's Deals & Promotions Manager */}
-      {business && (
+      {/* TAB 3: DEALS */}
+      {business && activeTab === 'deals' && (
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Tag className="w-5 h-5 text-red-500" />
-              <h2 className="text-lg font-bold text-vendora-navy">Today&apos;s Deals & Promos</h2>
+              <h2 className="text-lg font-bold text-[#0A2540]">Today&apos;s Deals & Promos</h2>
             </div>
-            <Link to="/deals" className="text-xs font-semibold text-vendora-blue hover:underline">
+            <Link to="/deals" className="text-xs font-semibold text-[#1D64EC] hover:underline">
               View live deals →
             </Link>
           </div>
@@ -597,10 +624,9 @@ export function OwnerDashboard() {
                   value={dTitle}
                   onChange={(e) => setDTitle(e.target.value)}
                   placeholder="e.g. Weekend Shawarma Combo"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 />
               </div>
-
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">
                   Expiry Date (Optional)
@@ -609,10 +635,9 @@ export function OwnerDashboard() {
                   type="date"
                   value={dExpiresAt}
                   onChange={(e) => setDExpiresAt(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 />
               </div>
-
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">
                   Original Price (₦)
@@ -624,10 +649,9 @@ export function OwnerDashboard() {
                   value={dOriginalPrice}
                   onChange={(e) => setDOriginalPrice(e.target.value)}
                   placeholder="e.g. 5000"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 />
               </div>
-
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">
                   Discounted Deal Price (₦)
@@ -639,7 +663,7 @@ export function OwnerDashboard() {
                   value={dDealPrice}
                   onChange={(e) => setDDealPrice(e.target.value)}
                   placeholder="e.g. 3500"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 />
               </div>
             </div>
@@ -653,7 +677,7 @@ export function OwnerDashboard() {
                 value={dDesc}
                 onChange={(e) => setDDesc(e.target.value)}
                 placeholder="e.g. Includes free chilled drink. Valid for Choba deliveries."
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
 
@@ -684,11 +708,10 @@ export function OwnerDashboard() {
                         ((deal.original_price - deal.deal_price) / deal.original_price) * 100
                       )
                     : 0;
-
                 return (
                   <div key={deal.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="font-bold text-vendora-navy text-sm">
+                      <p className="font-bold text-[#0A2540] text-sm">
                         {deal.title}{' '}
                         {discount > 0 && (
                           <span className="ml-1.5 text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
@@ -697,7 +720,7 @@ export function OwnerDashboard() {
                         )}
                       </p>
                       <p className="text-xs text-slate-500">
-                        <span className="font-semibold text-vendora-navy">
+                        <span className="font-semibold text-[#0A2540]">
                           {formatNaira(deal.deal_price)}
                         </span>{' '}
                         <span className="line-through">{formatNaira(deal.original_price)}</span>
@@ -735,144 +758,162 @@ export function OwnerDashboard() {
         </div>
       )}
 
-      {/* Products & Services Manager */}
-      {business && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-vendora-navy">Products & Services</h2>
-            <span
-              className={`text-xs font-bold px-3 py-1 rounded-full ${
-                atProductLimit
-                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                  : 'bg-slate-100 text-slate-600'
-              }`}
-            >
-              {products.length} / {maxProducts === Infinity ? '∞' : maxProducts} used
-            </span>
+      {/* TAB 4: STORE PROFILE */}
+      {(!business || activeTab === 'profile') && (
+        <form
+          onSubmit={handleSaveBusiness}
+          className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4"
+        >
+          <div className="flex items-center gap-2 mb-2">
+            <Store className="w-5 h-5 text-[#1D64EC]" />
+            <h2 className="text-lg font-bold text-[#0A2540]">
+              {business ? 'Edit Business Profile' : 'Register Your Business'}
+            </h2>
           </div>
 
-          {atProductLimit ? (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-amber-50 border border-amber-200">
-              <div className="text-sm text-amber-900">
-                <p className="font-bold">You&apos;ve reached your {currentPlan} plan product limit.</p>
-                <p className="text-xs text-amber-800 mt-0.5">
-                  Upgrade your plan to list more products and reach more customers around UniPort.
-                </p>
-              </div>
-              <Link
-                to={`/pricing?reason=product_limit&plan=${currentPlan}`}
-                style={{ backgroundColor: '#F59E0B', color: '#0A2540' }}
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl hover:opacity-90 transition-opacity shrink-0"
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-4 border-b border-slate-100">
+            <ImageUpload
+              label="Business Logo"
+              folder="logos"
+              value={logoUrl}
+              onChange={(url) => setLogoUrl(url)}
+              aspect="square"
+            />
+            <ImageUpload
+              label="Cover Banner"
+              folder="banners"
+              value={bannerUrl}
+              onChange={(url) => setBannerUrl(url)}
+              aspect="wide"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Business Name</label>
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g. Bella Bites Restaurant"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Category</label>
+              <select
+                value={categoryId}
+                onChange={(e) => setCategoryId(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                Upgrade Plan
-              </Link>
+                {categories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
             </div>
-          ) : (
-            <form onSubmit={handleAddProduct} className="space-y-4 pb-5 border-b border-slate-100">
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                <input
-                  type="text"
-                  required
-                  value={pName}
-                  onChange={(e) => setPName(e.target.value)}
-                  placeholder="Item name (e.g. Jollof Rice Combo)"
-                  className="sm:col-span-4 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-                />
-                <input
-                  type="number"
-                  required
-                  min="0"
-                  value={pPrice}
-                  onChange={(e) => setPPrice(e.target.value)}
-                  placeholder="Price (₦)"
-                  className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-                />
-                <select
-                  value={pType}
-                  onChange={(e) => setPType(e.target.value as 'product' | 'service')}
-                  className="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-                >
-                  <option value="product">Product</option>
-                  <option value="service">Service</option>
-                </select>
-                <input
-                  type="text"
-                  value={pDesc}
-                  onChange={(e) => setPDesc(e.target.value)}
-                  placeholder="Short note (optional)"
-                  className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
-                />
-                <button
-                  type="submit"
-                  style={{ backgroundColor: '#10B981' }}
-                  className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 hover:opacity-90 text-white font-semibold py-2 rounded-xl text-sm transition-opacity cursor-pointer"
-                >
-                  <Plus className="w-4 h-4" /> Add
-                </button>
-              </div>
-
-              <div className="max-w-xs">
-                <ImageUpload
-                  label="Product Photo (Optional)"
-                  folder="banners"
-                  value={pImageUrl}
-                  onChange={(url) => setPImageUrl(url)}
-                  aspect="square"
-                />
-              </div>
-            </form>
-          )}
-
-          {products.length > 0 ? (
-            <div className="divide-y divide-slate-100">
-              {products.map((item) => {
-                const imgUrl = (item as Product & { image_url?: string | null }).image_url;
-                return (
-                  <div key={item.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      {imgUrl && (
-                        <img
-                          src={imgUrl}
-                          alt={item.name}
-                          className="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0"
-                        />
-                      )}
-                      <div>
-                        <p className="font-bold text-vendora-navy text-sm">{item.name}</p>
-                        <p className="text-xs text-slate-500">
-                          {formatNaira(item.price)} • {item.type}
-                          {item.description ? ` — ${item.description}` : ''}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => toggleAvailability(item)}
-                        className={`text-xs font-semibold px-3 py-1 rounded-full cursor-pointer transition-colors ${
-                          item.is_available
-                            ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                            : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
-                        }`}
-                      >
-                        {item.is_available ? 'In Stock' : 'Out of Stock'}
-                      </button>
-                      <button
-                        onClick={() => deleteProduct(item.id)}
-                        title="Delete item"
-                        className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+              <input
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="08012345678"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              />
             </div>
-          ) : (
-            <p className="text-sm text-slate-500">No products or services added yet.</p>
-          )}
-        </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">WhatsApp Number</label>
+              <input
+                type="tel"
+                required
+                value={whatsapp}
+                onChange={(e) => setWhatsapp(e.target.value)}
+                placeholder="08012345678"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Area</label>
+              <select
+                value={area}
+                onChange={(e) => setArea(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              >
+                {UNIPORT_AREAS.filter((a) => a !== 'All Locations').map((loc) => (
+                  <option key={loc} value={loc}>
+                    {loc}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Street Address</label>
+              <input
+                type="text"
+                required
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="e.g. Along East-West Road, Choba"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#1D64EC]" />
+                Google Maps Link (Optional)
+              </span>
+            </label>
+            <input
+              type="url"
+              value={googleMapsUrl}
+              onChange={(e) => setGoogleMapsUrl(e.target.value)}
+              placeholder="https://maps.app.goo.gl/..."
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Short Description</label>
+            <input
+              type="text"
+              required
+              maxLength={140}
+              value={shortDesc}
+              onChange={(e) => setShortDesc(e.target.value)}
+              placeholder="One sentence summarizing what you offer..."
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">
+              Full Description (Optional)
+            </label>
+            <textarea
+              rows={3}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Share more about your business, opening hours, delivery options..."
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={saving}
+            style={{ backgroundColor: '#1D64EC' }}
+            className="hover:opacity-90 disabled:opacity-60 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-opacity cursor-pointer"
+          >
+            {saving ? 'Saving...' : business ? 'Save Changes' : 'Submit Business for Approval'}
+          </button>
+        </form>
       )}
     </div>
   );
