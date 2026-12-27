@@ -40,9 +40,9 @@ export function AdminDashboard() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="flex items-center gap-2.5">
-        <ShieldCheck className="w-7 h-7 text-vendora-blue" />
+        <ShieldCheck className="w-7 h-7 text-[#1D64EC]" />
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-vendora-navy">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">
             Admin Overview
           </h1>
           <p className="text-sm text-slate-600">
@@ -55,29 +55,29 @@ export function AdminDashboard() {
         <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
             <span>Total Users</span>
-            <Users className="w-4 h-4 text-vendora-blue" />
+            <Users className="w-4 h-4 text-[#1D64EC]" />
           </div>
-          <p className="text-3xl font-extrabold text-vendora-navy mt-2">{customerCount}</p>
+          <p className="text-3xl font-extrabold text-[#0A2540] mt-2">{customerCount}</p>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
             <span>Total Businesses</span>
-            <Store className="w-4 h-4 text-Findora-emerald" />
+            <Store className="w-4 h-4 text-[#10B981]" />
           </div>
-          <p className="text-3xl font-extrabold text-vendora-navy mt-2">{businesses.length}</p>
+          <p className="text-3xl font-extrabold text-[#0A2540] mt-2">{businesses.length}</p>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
             <span>Pending Approvals</span>
-            <Clock className="w-4 h-4 text-Findora-amber" />
+            <Clock className="w-4 h-4 text-[#F59E0B]" />
           </div>
-          <p className="text-3xl font-extrabold text-vendora-navy mt-2">{pendingCount}</p>
+          <p className="text-3xl font-extrabold text-[#0A2540] mt-2">{pendingCount}</p>
         </div>
       </div>
 
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100">
-          <h2 className="text-lg font-bold text-vendora-navy">Business Listings</h2>
+          <h2 className="text-lg font-bold text-[#0A2540]">Business Listings</h2>
         </div>
 
         {loading ? (
@@ -95,7 +95,7 @@ export function AdminDashboard() {
               >
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-bold text-vendora-navy">{biz.name}</h3>
+                    <h3 className="font-bold text-[#0A2540]">{biz.name}</h3>
                     <span
                       className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded-full ${
                         biz.status === 'approved'
@@ -108,7 +108,7 @@ export function AdminDashboard() {
                       {biz.status}
                     </span>
                     {biz.is_verified && (
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-vendora-blue">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#1D64EC]">
                         Verified
                       </span>
                     )}
@@ -127,7 +127,8 @@ export function AdminDashboard() {
                   {biz.status !== 'approved' && (
                     <button
                       onClick={() => updateBusiness(biz.id, { status: 'approved' })}
-                      className="inline-flex items-center gap-1 text-xs font-semibold bg-Findora-emerald hover:bg-emerald-600 text-white px-3 py-1.5 rounded-lg cursor-pointer"
+                      style={{ backgroundColor: '#10B981' }}
+                      className="inline-flex items-center gap-1 text-xs font-semibold hover:opacity-90 text-white px-3 py-1.5 rounded-lg cursor-pointer transition-opacity"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" /> Approve
                     </button>
@@ -142,7 +143,7 @@ export function AdminDashboard() {
                   )}
                   <button
                     onClick={() => updateBusiness(biz.id, { is_verified: !biz.is_verified })}
-                    className="inline-flex items-center gap-1 text-xs font-semibold bg-Findora-soft hover:bg-blue-100 text-vendora-blue px-3 py-1.5 rounded-lg cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-[#1D64EC] px-3 py-1.5 rounded-lg cursor-pointer"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     {biz.is_verified ? 'Unverify' : 'Verify'}

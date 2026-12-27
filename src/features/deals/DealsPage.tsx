@@ -49,7 +49,7 @@ export function DealsPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Today&apos;s Deals</h1>
+        <h1 className="text-3xl font-bold text-[#0A2540]">Today&apos;s Deals</h1>
         <p className="text-gray-600 mt-1">
           Verified discounts and promos from businesses around UniPort and Port Harcourt.
         </p>
@@ -94,10 +94,10 @@ export function DealsPage() {
                 </div>
 
                 <div className="p-4">
-                  <p className="text-xs font-medium text-blue-600 mb-1">
+                  <p className="text-xs font-medium text-[#1D64EC] mb-1">
                     {deal.businesses?.name ?? 'Local Vendor'}
                   </p>
-                  <h2 className="text-lg font-semibold text-gray-900">{deal.title}</h2>
+                  <h2 className="text-lg font-semibold text-[#0A2540]">{deal.title}</h2>
                   {deal.description && (
                     <p className="text-sm text-gray-600 mt-1 line-clamp-2">
                       {deal.description}
@@ -105,7 +105,7 @@ export function DealsPage() {
                   )}
 
                   <div className="flex items-baseline gap-2 mt-4">
-                    <span className="text-xl font-bold text-gray-900">
+                    <span className="text-xl font-bold text-[#0A2540]">
                       ₦{Number(deal.deal_price).toLocaleString()}
                     </span>
                     <span className="text-sm text-gray-400 line-through">
@@ -121,7 +121,8 @@ export function DealsPage() {
 
                   <Link
                     to={`/business/${deal.businesses?.slug ?? deal.business_id}`}
-                    className="mt-4 block text-center w-full bg-vendora-blue hover:opacity-90 text-white text-sm font-medium py-2 rounded-lg transition"
+                    style={{ backgroundColor: '#1D64EC' }}
+                    className="mt-4 block text-center w-full hover:opacity-90 text-white text-sm font-medium py-2 rounded-lg transition-opacity"
                   >
                     View Vendor
                   </Link>
