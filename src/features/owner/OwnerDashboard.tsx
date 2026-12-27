@@ -13,6 +13,7 @@ import {
   ExternalLink,
   AlertCircle,
   Tag,
+  MapPin,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { formatNaira, slugify, UNIPORT_AREAS } from '../../lib/utils';
@@ -54,6 +55,7 @@ export function OwnerDashboard() {
   const [whatsapp, setWhatsapp] = useState('');
   const [address, setAddress] = useState('');
   const [area, setArea] = useState<string>('Choba');
+  const [googleMapsUrl, setGoogleMapsUrl] = useState('');
   const [logoUrl, setLogoUrl] = useState<string>('');
   const [bannerUrl, setBannerUrl] = useState<string>('');
 
@@ -86,7 +88,11 @@ export function OwnerDashboard() {
     }
 
     if (bizRes.data) {
-      const b = bizRes.data as Business & { logo_url?: string | null; banner_url?: string | null };
+      const b = bizRes.data as Business & {
+        logo_url?: string | null;
+        banner_url?: string | null;
+        google_maps_url?: string | null;
+      };
       setBusiness(b);
       setName(b.name);
       setCategoryId(b.category_id);
@@ -96,6 +102,7 @@ export function OwnerDashboard() {
       setWhatsapp(b.whatsapp);
       setAddress(b.address);
       setArea(b.area);
+      setGoogleMapsUrl(b.google_maps_url || '');
       setLogoUrl(b.logo_url || '');
       setBannerUrl(b.banner_url || '');
 
@@ -142,6 +149,7 @@ export function OwnerDashboard() {
             whatsapp: whatsapp.trim(),
             address: address.trim(),
             area,
+            google_maps_url: googleMapsUrl.trim() || null,
             logo_url: logoUrl || null,
             banner_url: bannerUrl || null,
           })
@@ -161,6 +169,7 @@ export function OwnerDashboard() {
           whatsapp: whatsapp.trim(),
           address: address.trim(),
           area,
+          google_maps_url: googleMapsUrl.trim() || null,
           logo_url: logoUrl || null,
           banner_url: bannerUrl || null,
           status: 'pending',
@@ -335,14 +344,14 @@ export function OwnerDashboard() {
           <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
               <span>WhatsApp Clicks</span>
-              <MessageCircle className="w-4 h-4 text-Findora-emerald" />
+              <MessageCircle className="w-4 h-4 text-emerald-600" />
             </div>
             <p className="text-3xl font-extrabold text-vendora-navy mt-2">{stats.whatsapp}</p>
           </div>
           <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
             <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
               <span>Phone Calls</span>
-              <Phone className="w-4 h-4 text-Findora-amber" />
+              <Phone className="w-4 h-4 text-amber-500" />
             </div>
             <p className="text-3xl font-extrabold text-vendora-navy mt-2">{stats.calls}</p>
           </div>
@@ -479,6 +488,25 @@ export function OwnerDashboard() {
         </div>
 
         <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-vendora-blue" />
+              Google Maps Link (Optional)
+            </span>
+          </label>
+          <input
+            type="url"
+            value={googleMapsUrl}
+            onChange={(e) => setGoogleMapsUrl(e.target.value)}
+            placeholder="https://maps.app.goo.gl/..."
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-vendora-blue"
+          />
+          <p className="text-xs text-slate-500 mt-1">
+            Open Google Maps, pin your exact shop location, tap Share → Copy link, and paste it here.
+          </p>
+        </div>
+
+        <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">Short Description</label>
           <input
             type="text"
@@ -507,7 +535,8 @@ export function OwnerDashboard() {
         <button
           type="submit"
           disabled={saving}
-          className="bg-vendora-blue hover:bg-blue-700 disabled:opacity-60 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-colors cursor-pointer"
+          style={{ backgroundColor: '#1D64EC' }}
+          className="hover:opacity-90 disabled:opacity-60 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-opacity cursor-pointer"
         >
           {saving ? 'Saving...' : business ? 'Save Changes' : 'Submit Business for Approval'}
         </button>
@@ -715,7 +744,8 @@ export function OwnerDashboard() {
               />
               <button
                 type="submit"
-                className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 bg-Findora-emerald hover:bg-emerald-600 text-white font-semibold py-2 rounded-xl text-sm transition-colors cursor-pointer"
+                style={{ backgroundColor: '#10B981' }}
+                className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 hover:opacity-90 text-white font-semibold py-2 rounded-xl text-sm transition-opacity cursor-pointer"
               >
                 <Plus className="w-4 h-4" /> Add
               </button>
