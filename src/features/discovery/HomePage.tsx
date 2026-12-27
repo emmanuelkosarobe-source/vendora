@@ -251,7 +251,8 @@ export function HomePage() {
           </div>
           <Link
             to="/auth?mode=business"
-            className="bg-vendora-amber hover:bg-amber-500 text-vendora-navy font-bold px-6 py-3 rounded-xl transition-colors shrink-0 inline-flex items-center gap-2"
+            style={{ backgroundColor: '#F59E0B', color: '#0A2540' }}
+            className="hover:opacity-90 font-bold px-6 py-3 rounded-xl transition-opacity shrink-0 inline-flex items-center gap-2"
           >
             Join as a Vendor
             <ArrowRight className="w-4 h-4" />
