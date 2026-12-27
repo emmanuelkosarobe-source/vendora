@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Mail, Lock, User, Store, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { FindoraLogo } from '../../components/ui/FindoraLogo';
 import { useAuth } from './AuthContext';
 
 export function AuthPage() {
@@ -61,7 +60,12 @@ export function AuthPage() {
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
         <div className="bg-Findora-navy px-6 py-8 text-center">
           <div className="flex justify-center mb-3">
-            <FindoraLogo variant="light" />
+            <img
+  src="/findora-logo.png"
+  alt="Findora"
+  className="h-9 w-auto object-contain"
+/>
+
           </div>
           <h1 className="text-xl font-bold text-white">
             {mode === 'signin' ? 'Welcome back to Findora' : 'Create your Findora account'}
