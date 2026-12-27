@@ -1,4 +1,3 @@
-import { ResetPasswordPage } from './features/auth/ResetPasswordPage';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './features/auth/AuthContext';
@@ -8,12 +7,16 @@ import { Footer } from './components/layout/Footer';
 import { ScrollToTop } from './components/layout/ScrollToTop';
 import { ProtectedRoute } from './components/guards/ProtectedRoute';
 import { AuthPage } from './features/auth/AuthPage';
+import { ResetPasswordPage } from './features/auth/ResetPasswordPage';
 import { HomePage } from './features/discovery/HomePage';
 import { SearchPage } from './features/discovery/SearchPage';
 import { BusinessProfilePage } from './features/businesses/BusinessProfilePage';
 import { OwnerDashboard } from './features/owner/OwnerDashboard';
 import { AdminDashboard } from './features/admin/AdminDashboard';
 import { DealsPage } from './features/deals/DealsPage';
+import { ProfilePage } from './features/profile/ProfilePage';
+import { PrivacyPage } from './features/legal/PrivacyPage';
+import { TermsPage } from './features/legal/TermsPage';
 
 const queryClient = new QueryClient();
 
@@ -47,14 +50,13 @@ export default function App() {
                 <Route path="/reset-password" element={<ResetPasswordPage />} />
                 <Route path="/business/:slug" element={<BusinessProfilePage />} />
                 <Route path="/deals" element={<DealsPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="/terms" element={<TermsPage />} />
                 <Route
                   path="/profile"
                   element={
                     <ProtectedRoute>
-                      <PlaceholderPage
-                        title="My Account"
-                        desc="Manage your profile, saved businesses, and preferences."
-                      />
+                      <ProfilePage />
                     </ProtectedRoute>
                   }
                 />
