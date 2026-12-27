@@ -28,12 +28,12 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <Link
           to="/"
-          className="flex items-center shrink-0 bg-white rounded-xl shadow-sm px-2 py-0 hover:shadow-md transition-shadow overflow-hidden h-12 sm:h-14"
+          className="flex items-center shrink-0 bg-white rounded-xl shadow-sm px-5 py-1.5 hover:shadow-md transition-shadow"
         >
           <img
             src="/findora-logo-color.png"
             alt="Findora"
-            className="h-12 sm:h-14 w-auto object-contain scale-150"
+            className="h-11 sm:h-12 w-auto max-w-none object-contain"
           />
         </Link>
 
