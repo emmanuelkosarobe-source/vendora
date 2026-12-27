@@ -21,16 +21,21 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-vendora-navy text-white shadow-md">
+    <header
+      style={{ backgroundColor: '#0A2540' }}
+      className="sticky top-0 z-40 text-white shadow-md"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 shrink-0 bg-white px-2 py-0.5 rounded-lg">
-  <img
-    src="/findora-logo.png"
-    alt="Findora"
-    className="h-11 sm:h-12 w-auto object-contain scale-110"
-  />
-</Link>
-
+        <Link
+          to="/"
+          className="flex items-center shrink-0 bg-white rounded-lg overflow-hidden px-1"
+        >
+          <img
+            src="/findora-logo.png"
+            alt="Findora"
+            className="h-12 sm:h-14 w-auto object-contain scale-125"
+          />
+        </Link>
 
         <nav className="hidden md:flex items-center gap-6">
           {navLink('/', 'Home')}
@@ -77,7 +82,8 @@ export function Navbar() {
           ) : (
             <Link
               to="/auth"
-              className="bg-vendora-blue hover:bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm"
+              style={{ backgroundColor: '#1D64EC' }}
+              className="hover:opacity-90 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-opacity shadow-sm"
             >
               Sign In
             </Link>
