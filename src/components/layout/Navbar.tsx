@@ -26,15 +26,21 @@ export function Navbar() {
       className="sticky top-0 z-40 text-white shadow-md"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Clean, wider white logo container */}
+        {/* Frosted glass pill logo container */}
         <Link
           to="/"
-          className="flex items-center justify-center shrink-0 bg-white rounded-2xl shadow-sm px-5 sm:px-7 h-16 hover:shadow-md transition-shadow"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(235,244,255,0.88) 100%)',
+            boxShadow:
+              '0 8px 24px rgba(0,0,0,0.22), inset 0 1px 1px rgba(255,255,255,0.95), inset 0 -2px 6px rgba(29,100,236,0.12)',
+          }}
+          className="flex items-center justify-center shrink-0 rounded-full border border-white/60 backdrop-blur-md px-5 sm:px-7 h-14 sm:h-16 hover:scale-[1.02] transition-transform"
         >
           <img
             src="/findora-logo-color.png"
             alt="Findora"
-            className="h-12 sm:h-14 w-auto max-w-none object-contain"
+            className="h-10 sm:h-12 w-auto max-w-none object-contain"
           />
         </Link>
 
