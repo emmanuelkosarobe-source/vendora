@@ -1,3 +1,4 @@
+import { VendorQRCode } from '../../components/VendorQRCode';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -343,6 +344,11 @@ export function OwnerDashboard() {
             <p className="text-3xl font-extrabold text-vendora-navy mt-2">{stats.calls}</p>
           </div>
         </div>
+      )}
+
+      {/* Storefront QR Code */}
+      {business && (
+        <VendorQRCode businessName={business.name} slug={business.slug} />
       )}
 
       {error && (
