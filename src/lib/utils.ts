@@ -13,7 +13,8 @@ export function buildWhatsAppLink(phone: string, message?: string): string {
     ? `234${digits.slice(1)}`
     : digits.startsWith('234')
       ? digits
-      : `234${digits}`; const encoded = message ? `?text=${encodeURIComponent(message)}` : '';
+      : `234${digits}`;
+  const encoded = message ? `?text=${encodeURIComponent(message)}` : '';
   return `https://wa.me/${normalized}${encoded}`;
 }
 
@@ -28,11 +29,12 @@ export function slugify(text: string): string {
 
 export const UNIPORT_AREAS = [
   'All Locations',
-  'UniPort Campus',
-  'Choba',
-  'Alakahia',
+  'Abuja Campus',
+  'Choba Campus',
+  'Delta Campus',
   'Aluu',
-  'Rumuokoro',
-  'GRA Phase 1-3',
-  'Port Harcourt (Other)',
+  'Alakahia',
+  'Choba',
+  'Rumuosi',
+  'Port Harcourt(others)',
 ] as const;
