@@ -1,11 +1,28 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Store, ShieldCheck, User, LogOut } from 'lucide-react';
+import { Store, ShieldCheck, User, LogOut, Sun, Moon, Laptop } from 'lucide-react';
 import { useAuth } from '../../features/auth/AuthContext';
+import { useTheme, type ThemeMode } from '../../context/ThemeContext';
 import { NotificationBell } from '../NotificationBell';
+
+const THEME_ORDER: ThemeMode[] = ['system', 'light', 'dark'];
 
 export function Navbar() {
   const { user, profile, signOut } = useAuth();
+  const { theme, setTheme } = useTheme();
   const { pathname } = useLocation();
+
+  const cycleTheme = () => {
+    const next = THEME_ORDER[(THEME_ORDER.indexOf(theme) + 1) % THEME_ORDER.length];
+    setTheme(next);
+  };
+
+  const themeMeta = {
+    system: { label: 'System theme', icon: Laptop },
+    light: { label: 'Light mode', icon: Sun },
+    dark: { label: 'Dark mode', icon: Moon },
+  }[theme];
+
+  const ThemeIcon = themeMeta.icon;
 
   const navLink = (to: string, label: string) => {
     const active = pathname === to;
@@ -71,6 +88,16 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={cycleTheme}
+            title={`${themeMeta.label} (click to switch)`}
+            aria-label={themeMeta.label}
+            className="p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <ThemeIcon className="w-4 h-4" />
+          </button>
+
           {user ? (
             <>
               <NotificationBell />
