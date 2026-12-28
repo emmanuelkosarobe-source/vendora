@@ -579,6 +579,13 @@ export function BusinessProfilePage() {
         alt={lightbox?.alt}
         onClose={() => setLightbox(null)}
       />
+            {/* Reviews */}
+      {(activeTab === 'all' || activeTab === 'reviews') && (
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-4">
+          <BusinessReviews businessId={business.id} ownerId={business.owner_id} />
+        </div>
+      )}
+
     </div>
   );
 }
