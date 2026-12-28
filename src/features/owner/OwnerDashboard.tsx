@@ -50,6 +50,8 @@ type BusinessWithPlan = Business & {
   banner_url?: string | null;
   google_maps_url?: string | null;
   opening_hours?: string | null;
+  instagram_url?: string | null;
+  facebook_url?: string | null;
   plan?: string | null;
 };
 
@@ -78,6 +80,8 @@ export function OwnerDashboard() {
   const [area, setArea] = useState<string>('Choba');
   const [openingHours, setOpeningHours] = useState('');
   const [googleMapsUrl, setGoogleMapsUrl] = useState('');
+  const [instagramUrl, setInstagramUrl] = useState('');
+  const [facebookUrl, setFacebookUrl] = useState('');
   const [logoUrl, setLogoUrl] = useState<string>('');
   const [bannerUrl, setBannerUrl] = useState<string>('');
 
@@ -122,6 +126,8 @@ export function OwnerDashboard() {
       setArea(b.area);
       setOpeningHours(b.opening_hours || '');
       setGoogleMapsUrl(b.google_maps_url || '');
+      setInstagramUrl(b.instagram_url || '');
+      setFacebookUrl(b.facebook_url || '');
       setLogoUrl(b.logo_url || '');
       setBannerUrl(b.banner_url || '');
 
@@ -173,6 +179,8 @@ export function OwnerDashboard() {
         area,
         opening_hours: openingHours.trim() || null,
         google_maps_url: googleMapsUrl.trim() || null,
+        instagram_url: instagramUrl.trim() || null,
+        facebook_url: facebookUrl.trim() || null,
         logo_url: logoUrl || null,
         banner_url: bannerUrl || null,
       };
@@ -313,35 +321,35 @@ export function OwnerDashboard() {
 
   if (loading) {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-12">
-        <div className="h-40 bg-white rounded-2xl border border-slate-200 animate-pulse" />
+      <div className="max-w-5xl mx-auto px-4 py-8">
+        <div className="h-36 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 animate-pulse" />
       </div>
     );
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 space-y-6">
+    <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-5 pb-24 space-y-4">
       {/* Header */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0A2540]">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#0A2540] dark:text-white">
             {business ? business.name : 'Set Up Your Business'}
           </h1>
-          <div className="flex flex-wrap items-center gap-2 mt-2">
+          <div className="flex flex-wrap items-center gap-2 mt-1.5">
             {business && (
               <>
                 <Link
                   to="/pricing"
-                  className="inline-flex items-center gap-1 text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-blue-50 text-[#1D64EC] border border-blue-200 hover:bg-blue-100"
+                  className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#1D64EC] dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100"
                 >
                   <Sparkles className="w-3 h-3" />
                   {currentPlan} Plan
                 </Link>
                 <span
-                  className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase px-2.5 py-1 rounded-full ${
+                  className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
                     business.status === 'approved'
-                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                      : 'bg-amber-50 text-amber-700 border border-amber-200'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                      : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
                   }`}
                 >
                   {business.status === 'approved' ? (
@@ -353,9 +361,9 @@ export function OwnerDashboard() {
                 </span>
                 <Link
                   to={`/business/${business.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D64EC] hover:underline ml-1"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D64EC] dark:text-blue-400 hover:underline ml-1"
                 >
-                  View Storefront <ExternalLink className="w-3.5 h-3.5" />
+                  View Storefront <ExternalLink className="w-3 h-3" />
                 </Link>
               </>
             )}
@@ -367,7 +375,7 @@ export function OwnerDashboard() {
             type="button"
             onClick={() => setActiveTab('products')}
             style={{ backgroundColor: '#10B981' }}
-            className="inline-flex items-center justify-center gap-1.5 text-white font-bold px-5 py-2.5 rounded-xl text-sm hover:opacity-90 transition-opacity cursor-pointer shrink-0 shadow-sm"
+            className="inline-flex items-center justify-center gap-1.5 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm hover:opacity-90 transition-opacity cursor-pointer shrink-0 shadow-xs"
           >
             <Plus className="w-4 h-4" />
             Post Product
@@ -380,7 +388,7 @@ export function OwnerDashboard() {
 
       {/* Navigation Tabs */}
       {business && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
           {[
             { id: 'overview', label: 'Overview', icon: LayoutDashboard },
             { id: 'products', label: `Products (${products.length})`, icon: Package },
@@ -394,13 +402,13 @@ export function OwnerDashboard() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id as TabId)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0A2540] text-white shadow-sm'
-                    : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                    ? 'bg-[#0A2540] dark:bg-[#1D64EC] text-white shadow-xs'
+                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-3.5 h-3.5" />
                 {tab.label}
               </button>
             );
@@ -409,14 +417,14 @@ export function OwnerDashboard() {
       )}
 
       {error && (
-        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 text-xs sm:text-sm">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{success}</span>
         </div>
@@ -424,28 +432,28 @@ export function OwnerDashboard() {
 
       {/* TAB 1: OVERVIEW */}
       {business && activeTab === 'overview' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs">
+              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
                 <span>Profile Views</span>
                 <Eye className="w-4 h-4 text-[#1D64EC]" />
               </div>
-              <p className="text-3xl font-extrabold text-[#0A2540] mt-2">{stats.views}</p>
+              <p className="text-2xl font-extrabold text-[#0A2540] dark:text-white mt-1.5">{stats.views}</p>
             </div>
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs">
+              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
                 <span>WhatsApp Clicks</span>
                 <MessageCircle className="w-4 h-4 text-[#10B981]" />
               </div>
-              <p className="text-3xl font-extrabold text-[#0A2540] mt-2">{stats.whatsapp}</p>
+              <p className="text-2xl font-extrabold text-[#0A2540] dark:text-white mt-1.5">{stats.whatsapp}</p>
             </div>
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <div className="flex items-center justify-between text-slate-500 text-sm font-medium">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-xs">
+              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
                 <span>Phone Calls</span>
                 <Phone className="w-4 h-4 text-[#F59E0B]" />
               </div>
-              <p className="text-3xl font-extrabold text-[#0A2540] mt-2">{stats.calls}</p>
+              <p className="text-2xl font-extrabold text-[#0A2540] dark:text-white mt-1.5">{stats.calls}</p>
             </div>
           </div>
 
@@ -455,17 +463,17 @@ export function OwnerDashboard() {
 
       {/* TAB 2: PRODUCTS */}
       {business && activeTab === 'products' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 sm:p-5 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold text-[#0A2540]">Products & Services</h2>
-              <p className="text-xs text-slate-500">Add items customers can browse on your storefront.</p>
+              <h2 className="text-base font-bold text-[#0A2540] dark:text-white">Products &amp; Services</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Add items customers can browse on your storefront.</p>
             </div>
             <span
-              className={`text-xs font-bold px-3 py-1 rounded-full ${
+              className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${
                 atProductLimit
-                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                  : 'bg-slate-100 text-slate-600'
+                  ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
               }`}
             >
               {products.length} / {maxProducts === Infinity ? '∞' : maxProducts} used
@@ -473,32 +481,32 @@ export function OwnerDashboard() {
           </div>
 
           {atProductLimit ? (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-amber-50 border border-amber-200">
-              <div className="text-sm text-amber-900">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+              <div className="text-xs text-amber-900 dark:text-amber-200">
                 <p className="font-bold">You&apos;ve reached your {currentPlan} plan product limit.</p>
-                <p className="text-xs text-amber-800 mt-0.5">
+                <p className="text-[11px] text-amber-800 dark:text-amber-300 mt-0.5">
                   Upgrade your plan to list more products and reach more customers around UniPort.
                 </p>
               </div>
               <Link
                 to={`/pricing?reason=product_limit&plan=${currentPlan}`}
                 style={{ backgroundColor: '#F59E0B', color: '#0A2540' }}
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl hover:opacity-90 transition-opacity shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90 transition-opacity shrink-0"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 Upgrade Plan
               </Link>
             </div>
           ) : (
-            <form onSubmit={handleAddProduct} className="space-y-4 pb-6 border-b border-slate-100">
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <form onSubmit={handleAddProduct} className="space-y-3 pb-5 border-b border-slate-100 dark:border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                 <input
                   type="text"
                   required
                   value={pName}
                   onChange={(e) => setPName(e.target.value)}
                   placeholder="Item name (e.g. Jollof Rice Combo)"
-                  className="sm:col-span-4 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                  className="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 />
                 <input
                   type="number"
@@ -507,12 +515,12 @@ export function OwnerDashboard() {
                   value={pPrice}
                   onChange={(e) => setPPrice(e.target.value)}
                   placeholder="Price (₦)"
-                  className="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                  className="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 />
                 <select
                   value={pType}
                   onChange={(e) => setPType(e.target.value as 'product' | 'service')}
-                  className="sm:col-span-2 px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                  className="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm bg-white dark:bg-slate-950 text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 >
                   <option value="product">Product</option>
                   <option value="service">Service</option>
@@ -522,12 +530,12 @@ export function OwnerDashboard() {
                   value={pDesc}
                   onChange={(e) => setPDesc(e.target.value)}
                   placeholder="Short note (optional)"
-                  className="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                  className="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 />
                 <button
                   type="submit"
                   style={{ backgroundColor: '#10B981' }}
-                  className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 hover:opacity-90 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity cursor-pointer"
+                  className="sm:col-span-2 inline-flex items-center justify-center gap-1 hover:opacity-90 text-white font-semibold py-2 rounded-xl text-xs sm:text-sm transition-opacity cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Post
                 </button>
@@ -536,7 +544,7 @@ export function OwnerDashboard() {
               <div className="max-w-xs">
                 <ImageUpload
                   label="Product Photo (Optional)"
-                  folder="banners"
+                  folder="products"
                   value={pImageUrl}
                   onChange={(url) => setPImageUrl(url)}
                   aspect="square"
@@ -546,22 +554,22 @@ export function OwnerDashboard() {
           )}
 
           {products.length > 0 ? (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {products.map((item) => {
                 const imgUrl = (item as Product & { image_url?: string | null }).image_url;
                 return (
-                  <div key={item.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
+                  <div key={item.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2.5">
                       {imgUrl && (
                         <img
                           src={imgUrl}
                           alt={item.name}
-                          className="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0"
+                          className="w-11 h-11 rounded-lg object-cover border border-slate-200 dark:border-slate-700 shrink-0"
                         />
                       )}
                       <div>
-                        <p className="font-bold text-[#0A2540] text-sm">{item.name}</p>
-                        <p className="text-xs text-slate-500">
+                        <p className="font-bold text-[#0A2540] dark:text-white text-xs sm:text-sm">{item.name}</p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
                           {formatNaira(item.price)} • {item.type}
                           {item.description ? ` — ${item.description}` : ''}
                         </p>
@@ -570,10 +578,10 @@ export function OwnerDashboard() {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => toggleAvailability(item)}
-                        className={`text-xs font-semibold px-3 py-1 rounded-full cursor-pointer transition-colors ${
+                        className={`text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer transition-colors ${
                           item.is_available
-                            ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                            : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100'
+                            : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300'
                         }`}
                       >
                         {item.is_available ? 'In Stock' : 'Out of Stock'}
@@ -591,50 +599,50 @@ export function OwnerDashboard() {
               })}
             </div>
           ) : (
-            <p className="text-sm text-slate-500">No products or services added yet.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">No products or services added yet.</p>
           )}
         </div>
       )}
 
       {/* TAB 3: DEALS */}
       {business && activeTab === 'deals' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 sm:p-5 space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Tag className="w-5 h-5 text-red-500" />
-              <h2 className="text-lg font-bold text-[#0A2540]">Today&apos;s Deals & Promos</h2>
+            <div className="flex items-center gap-1.5">
+              <Tag className="w-4 h-4 text-red-500" />
+              <h2 className="text-base font-bold text-[#0A2540] dark:text-white">Today&apos;s Deals &amp; Promos</h2>
             </div>
-            <Link to="/deals" className="text-xs font-semibold text-[#1D64EC] hover:underline">
+            <Link to="/deals" className="text-xs font-semibold text-[#1D64EC] dark:text-blue-400 hover:underline">
               View live deals →
             </Link>
           </div>
 
-          <form onSubmit={handleAddDeal} className="space-y-4 pb-5 border-b border-slate-100">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form onSubmit={handleAddDeal} className="space-y-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Deal Title</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Deal Title</label>
                 <input
                   type="text"
                   required
                   value={dTitle}
                   onChange={(e) => setDTitle(e.target.value)}
                   placeholder="e.g. Weekend Shawarma Combo"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Expiry Date (Optional)
                 </label>
                 <input
                   type="date"
                   value={dExpiresAt}
                   onChange={(e) => setDExpiresAt(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Original Price (₦)
                 </label>
                 <input
@@ -644,11 +652,11 @@ export function OwnerDashboard() {
                   value={dOriginalPrice}
                   onChange={(e) => setDOriginalPrice(e.target.value)}
                   placeholder="e.g. 5000"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Discounted Deal Price (₦)
                 </label>
                 <input
@@ -658,13 +666,13 @@ export function OwnerDashboard() {
                   value={dDealPrice}
                   onChange={(e) => setDDealPrice(e.target.value)}
                   placeholder="e.g. 3500"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Short Description (Optional)
               </label>
               <input
@@ -672,7 +680,7 @@ export function OwnerDashboard() {
                 value={dDesc}
                 onChange={(e) => setDDesc(e.target.value)}
                 placeholder="e.g. Includes free chilled drink. Valid for Choba deliveries."
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
 
@@ -688,14 +696,14 @@ export function OwnerDashboard() {
 
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded-xl text-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Post Deal
             </button>
           </form>
 
           {deals.length > 0 ? (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {deals.map((deal) => {
                 const discount =
                   deal.original_price > 0
@@ -704,18 +712,18 @@ export function OwnerDashboard() {
                       )
                     : 0;
                 return (
-                  <div key={deal.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
+                  <div key={deal.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2.5">
                     <div>
-                      <p className="font-bold text-[#0A2540] text-sm">
+                      <p className="font-bold text-[#0A2540] dark:text-white text-xs sm:text-sm">
                         {deal.title}{' '}
                         {discount > 0 && (
-                          <span className="ml-1.5 text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                          <span className="ml-1 text-[10px] font-bold text-red-600 bg-red-50 dark:bg-red-950/60 dark:text-red-300 px-1.5 py-0.5 rounded-full">
                             -{discount}%
                           </span>
                         )}
                       </p>
-                      <p className="text-xs text-slate-500">
-                        <span className="font-semibold text-[#0A2540]">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <span className="font-semibold text-[#0A2540] dark:text-white">
                           {formatNaira(deal.deal_price)}
                         </span>{' '}
                         <span className="line-through">{formatNaira(deal.original_price)}</span>
@@ -727,10 +735,10 @@ export function OwnerDashboard() {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => toggleDealActive(deal)}
-                        className={`text-xs font-semibold px-3 py-1 rounded-full cursor-pointer transition-colors ${
+                        className={`text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer transition-colors ${
                           deal.is_active
-                            ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                            : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100'
+                            : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300'
                         }`}
                       >
                         {deal.is_active ? 'Active' : 'Paused'}
@@ -748,7 +756,7 @@ export function OwnerDashboard() {
               })}
             </div>
           ) : (
-            <p className="text-sm text-slate-500">No deals posted yet.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">No deals posted yet.</p>
           )}
         </div>
       )}
@@ -757,16 +765,16 @@ export function OwnerDashboard() {
       {(!business || activeTab === 'profile') && (
         <form
           onSubmit={handleSaveBusiness}
-          className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4"
+          className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 sm:p-5 space-y-4"
         >
-          <div className="flex items-center gap-2 mb-2">
-            <Store className="w-5 h-5 text-[#1D64EC]" />
-            <h2 className="text-lg font-bold text-[#0A2540]">
+          <div className="flex items-center gap-1.5 mb-1">
+            <Store className="w-4 h-4 text-[#1D64EC]" />
+            <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
               {business ? 'Edit Business Profile' : 'Register Your Business'}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-4 border-b border-slate-100">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-3 border-b border-slate-100 dark:border-slate-800">
             <ImageUpload
               label="Business Logo"
               folder="logos"
@@ -783,24 +791,24 @@ export function OwnerDashboard() {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Business Name</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Business Name</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Bella Bites Restaurant"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Category</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Category</label>
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm bg-white dark:bg-slate-950 text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               >
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
@@ -810,33 +818,33 @@ export function OwnerDashboard() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Phone Number</label>
               <input
                 type="tel"
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="e.g. 08030000000"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">WhatsApp Number</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">WhatsApp Number</label>
               <input
                 type="tel"
                 required
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}
                 placeholder="e.g. 08030000000"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Area / Location</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Area / Location</label>
               <select
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm bg-white dark:bg-slate-950 text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               >
                 {UNIPORT_AREAS.filter((loc) => loc !== 'All Locations').map((loc) => (
                   <option key={loc} value={loc}>
@@ -846,28 +854,28 @@ export function OwnerDashboard() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Street Address</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Street Address</label>
               <input
                 type="text"
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="e.g. East-West Road, Choba"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Opening Hours</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Opening Hours</label>
               <input
                 type="text"
                 value={openingHours}
                 onChange={(e) => setOpeningHours(e.target.value)}
                 placeholder="e.g. Mon–Sat: 8:00 AM – 8:00 PM"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Google Maps Link (Optional)
               </label>
               <input
@@ -875,31 +883,55 @@ export function OwnerDashboard() {
                 value={googleMapsUrl}
                 onChange={(e) => setGoogleMapsUrl(e.target.value)}
                 placeholder="https://maps.google.com/?q=..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Instagram URL (Optional)
+              </label>
+              <input
+                type="url"
+                value={instagramUrl}
+                onChange={(e) => setInstagramUrl(e.target.value)}
+                placeholder="https://instagram.com/yourhandle"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Facebook URL (Optional)
+              </label>
+              <input
+                type="url"
+                value={facebookUrl}
+                onChange={(e) => setFacebookUrl(e.target.value)}
+                placeholder="https://facebook.com/yourpage"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Short Description</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Short Description</label>
             <input
               type="text"
               required
               value={shortDesc}
               onChange={(e) => setShortDesc(e.target.value)}
               placeholder="One-line summary shown in search results"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Full Description</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Full Description</label>
             <textarea
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Tell customers about your specialties, delivery options, and pricing..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
             />
           </div>
 
@@ -907,7 +939,7 @@ export function OwnerDashboard() {
             type="submit"
             disabled={saving}
             style={{ backgroundColor: '#1D64EC' }}
-            className="hover:opacity-90 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-opacity cursor-pointer disabled:opacity-60"
+            className="hover:opacity-90 text-white font-semibold px-5 py-2 rounded-xl text-xs sm:text-sm transition-opacity cursor-pointer disabled:opacity-60"
           >
             {saving ? 'Saving...' : business ? 'Save Changes' : 'Submit Business'}
           </button>
