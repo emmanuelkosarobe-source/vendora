@@ -12,7 +12,6 @@ import {
   ExternalLink,
   AlertCircle,
   Tag,
-  MapPin,
   Sparkles,
   Package,
   LayoutDashboard,
@@ -50,6 +49,7 @@ type BusinessWithPlan = Business & {
   logo_url?: string | null;
   banner_url?: string | null;
   google_maps_url?: string | null;
+  opening_hours?: string | null;
   plan?: string | null;
 };
 
@@ -76,6 +76,7 @@ export function OwnerDashboard() {
   const [whatsapp, setWhatsapp] = useState('');
   const [address, setAddress] = useState('');
   const [area, setArea] = useState<string>('Choba');
+  const [openingHours, setOpeningHours] = useState('');
   const [googleMapsUrl, setGoogleMapsUrl] = useState('');
   const [logoUrl, setLogoUrl] = useState<string>('');
   const [bannerUrl, setBannerUrl] = useState<string>('');
@@ -119,6 +120,7 @@ export function OwnerDashboard() {
       setWhatsapp(b.whatsapp);
       setAddress(b.address);
       setArea(b.area);
+      setOpeningHours(b.opening_hours || '');
       setGoogleMapsUrl(b.google_maps_url || '');
       setLogoUrl(b.logo_url || '');
       setBannerUrl(b.banner_url || '');
@@ -160,22 +162,25 @@ export function OwnerDashboard() {
     setSaving(true);
 
     try {
+      const payload = {
+        name: name.trim(),
+        category_id: categoryId,
+        short_description: shortDesc.trim(),
+        description: description.trim() || null,
+        phone: phone.trim(),
+        whatsapp: whatsapp.trim(),
+        address: address.trim(),
+        area,
+        opening_hours: openingHours.trim() || null,
+        google_maps_url: googleMapsUrl.trim() || null,
+        logo_url: logoUrl || null,
+        banner_url: bannerUrl || null,
+      };
+
       if (business) {
         const { error: updErr } = await supabase
           .from('businesses')
-          .update({
-            name: name.trim(),
-            category_id: categoryId,
-            short_description: shortDesc.trim(),
-            description: description.trim() || null,
-            phone: phone.trim(),
-            whatsapp: whatsapp.trim(),
-            address: address.trim(),
-            area,
-            google_maps_url: googleMapsUrl.trim() || null,
-            logo_url: logoUrl || null,
-            banner_url: bannerUrl || null,
-          })
+          .update(payload)
           .eq('id', business.id);
         if (updErr) throw updErr;
         setSuccess('Business profile updated!');
@@ -183,18 +188,8 @@ export function OwnerDashboard() {
         const slug = `${slugify(name)}-${Math.floor(1000 + Math.random() * 9000)}`;
         const { error: insErr } = await supabase.from('businesses').insert({
           owner_id: user.id,
-          category_id: categoryId,
-          name: name.trim(),
           slug,
-          short_description: shortDesc.trim(),
-          description: description.trim() || null,
-          phone: phone.trim(),
-          whatsapp: whatsapp.trim(),
-          address: address.trim(),
-          area,
-          google_maps_url: googleMapsUrl.trim() || null,
-          logo_url: logoUrl || null,
-          banner_url: bannerUrl || null,
+          ...payload,
           status: 'pending',
         });
         if (insErr) throw insErr;
@@ -821,7 +816,7 @@ export function OwnerDashboard() {
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="08012345678"
+                placeholder="e.g. 08030000000"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
@@ -832,18 +827,18 @@ export function OwnerDashboard() {
                 required
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}
-                placeholder="08012345678"
+                placeholder="e.g. 08030000000"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Area</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Area / Location</label>
               <select
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               >
-                {UNIPORT_AREAS.filter((a) => a !== 'All Locations').map((loc) => (
+                {UNIPORT_AREAS.filter((loc) => loc !== 'All Locations').map((loc) => (
                   <option key={loc} value={loc}>
                     {loc}
                   </option>
@@ -857,26 +852,32 @@ export function OwnerDashboard() {
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="e.g. Along East-West Road, Choba"
+                placeholder="e.g. East-West Road, Choba"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#1D64EC]" />
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Opening Hours</label>
+              <input
+                type="text"
+                value={openingHours}
+                onChange={(e) => setOpeningHours(e.target.value)}
+                placeholder="e.g. Mon–Sat: 8:00 AM – 8:00 PM"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">
                 Google Maps Link (Optional)
-              </span>
-            </label>
-            <input
-              type="url"
-              value={googleMapsUrl}
-              onChange={(e) => setGoogleMapsUrl(e.target.value)}
-              placeholder="https://maps.app.goo.gl/..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
-            />
+              </label>
+              <input
+                type="url"
+                value={googleMapsUrl}
+                onChange={(e) => setGoogleMapsUrl(e.target.value)}
+                placeholder="https://maps.google.com/?q=..."
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              />
+            </div>
           </div>
 
           <div>
@@ -884,23 +885,20 @@ export function OwnerDashboard() {
             <input
               type="text"
               required
-              maxLength={140}
               value={shortDesc}
               onChange={(e) => setShortDesc(e.target.value)}
-              placeholder="One sentence summarizing what you offer..."
+              placeholder="One-line summary shown in search results"
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Full Description (Optional)
-            </label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Full Description</label>
             <textarea
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Share more about your business, opening hours, delivery options..."
+              placeholder="Tell customers about your specialties, delivery options, and pricing..."
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
             />
           </div>
@@ -909,9 +907,9 @@ export function OwnerDashboard() {
             type="submit"
             disabled={saving}
             style={{ backgroundColor: '#1D64EC' }}
-            className="hover:opacity-90 disabled:opacity-60 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-opacity cursor-pointer"
+            className="hover:opacity-90 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition-opacity cursor-pointer disabled:opacity-60"
           >
-            {saving ? 'Saving...' : business ? 'Save Changes' : 'Submit Business for Approval'}
+            {saving ? 'Saving...' : business ? 'Save Changes' : 'Submit Business'}
           </button>
         </form>
       )}
