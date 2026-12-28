@@ -1,21 +1,24 @@
 import { supabase } from './supabase';
 
 const BUCKET = 'findora-media';
+const DEFAULT_MAX_SIZE_MB = 10;
 
 /**
- * Compresses/validates and uploads an image to Supabase Storage.
+ * Validates and uploads an image to Supabase Storage.
  * Returns the public URL of the uploaded image.
  */
 export async function uploadImage(
   file: File,
-  folder: 'logos' | 'banners' | 'products'
+  folder: 'logos' | 'banners' | 'products',
+  maxSizeMB: number = DEFAULT_MAX_SIZE_MB
 ): Promise<string> {
-  // Basic validation (max 5MB, images only)
   if (!file.type.startsWith('image/')) {
     throw new Error('Please select a valid image file (JPG, PNG, WebP).');
   }
-  if (file.size > 5 * 1024 * 1024) {
-    throw new Error('Image must be smaller than 5MB.');
+
+  const maxBytes = maxSizeMB * 1024 * 1024;
+  if (file.size > maxBytes) {
+    throw new Error(`Image must be smaller than ${maxSizeMB}MB.`);
   }
 
   const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';

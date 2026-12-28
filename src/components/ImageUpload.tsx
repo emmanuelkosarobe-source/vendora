@@ -7,6 +7,7 @@ interface ImageUploadProps {
   value?: string | null;
   onChange: (url: string) => void;
   aspect?: 'square' | 'wide';
+  maxSizeMB?: number;
 }
 
 export function ImageUpload({
@@ -15,6 +16,7 @@ export function ImageUpload({
   value,
   onChange,
   aspect = 'square',
+  maxSizeMB = 10,
 }: ImageUploadProps) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -22,6 +24,13 @@ export function ImageUpload({
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    const maxBytes = maxSizeMB * 1024 * 1024;
+    if (file.size > maxBytes) {
+      setError(`File must be ${maxSizeMB}MB or smaller.`);
+      e.target.value = '';
+      return;
+    }
 
     try {
       setError(null);
@@ -32,17 +41,20 @@ export function ImageUpload({
       setError(err.message || 'Upload failed.');
     } finally {
       setUploading(false);
+      e.target.value = '';
     }
   };
 
   return (
-    <div className="space-y-2">
-      <label className="block text-sm font-medium text-slate-700">{label}</label>
+    <div className="space-y-1.5">
+      <label className="block text-xs font-medium text-slate-700 dark:text-slate-200">
+        {label}
+      </label>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <div
-          className={`relative overflow-hidden rounded-xl border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center ${
-            aspect === 'wide' ? 'w-40 h-24' : 'w-24 h-24'
+          className={`relative overflow-hidden rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex items-center justify-center shrink-0 ${
+            aspect === 'wide' ? 'w-36 h-20' : 'w-20 h-20'
           }`}
         >
           {value ? (
@@ -52,14 +64,14 @@ export function ImageUpload({
               className="w-full h-full object-cover"
             />
           ) : (
-            <span className="text-xs text-slate-400 text-center px-2">
+            <span className="text-[11px] text-slate-400 dark:text-slate-500 text-center px-2">
               {uploading ? 'Uploading...' : 'No image'}
             </span>
           )}
         </div>
 
         <div className="space-y-1">
-          <label className="inline-flex cursor-pointer items-center rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition">
+          <label className="inline-flex cursor-pointer items-center rounded-lg bg-slate-900 dark:bg-[#1D64EC] px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:hover:opacity-90 transition">
             {uploading ? 'Uploading...' : value ? 'Change Image' : 'Upload Image'}
             <input
               type="file"
@@ -69,8 +81,10 @@ export function ImageUpload({
               onChange={handleFileChange}
             />
           </label>
-          <p className="text-xs text-slate-500">JPG, PNG, or WebP (max 5MB)</p>
-          {error && <p className="text-xs text-red-600">{error}</p>}
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            JPG, PNG, or WebP (max {maxSizeMB}MB)
+          </p>
+          {error && <p className="text-[11px] text-red-600 dark:text-red-400">{error}</p>}
         </div>
       </div>
     </div>
