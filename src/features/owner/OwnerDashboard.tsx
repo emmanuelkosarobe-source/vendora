@@ -741,7 +741,7 @@ export function OwnerDashboard() {
                             : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300'
                         }`}
                       >
-                        {deal.is_active ? 'Active' : 'Paused'}
+                                                {deal.is_active ? 'Active' : 'Paused'}
                       </button>
                       <button
                         onClick={() => deleteDeal(deal.id)}
@@ -765,16 +765,17 @@ export function OwnerDashboard() {
       {(!business || activeTab === 'profile') && (
         <form
           onSubmit={handleSaveBusiness}
-          className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 sm:p-5 space-y-4"
+          className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 sm:p-5 space-y-5"
         >
-          <div className="flex items-center gap-1.5 mb-1">
+          <div className="flex items-center gap-1.5">
             <Store className="w-4 h-4 text-[#1D64EC]" />
             <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
               {business ? 'Edit Business Profile' : 'Register Your Business'}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+          {/* 1. Branding */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
             <ImageUpload
               label="Business Logo"
               folder="logos"
@@ -791,9 +792,12 @@ export function OwnerDashboard() {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* 2. Basic Info & Location */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Business Name</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Business Name
+              </label>
               <input
                 type="text"
                 required
@@ -803,8 +807,11 @@ export function OwnerDashboard() {
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
+
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Category</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Category
+              </label>
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
@@ -817,8 +824,11 @@ export function OwnerDashboard() {
                 ))}
               </select>
             </div>
+
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Phone Number</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Phone Number
+              </label>
               <input
                 type="tel"
                 required
@@ -828,8 +838,11 @@ export function OwnerDashboard() {
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
+
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">WhatsApp Number</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                WhatsApp Number
+              </label>
               <input
                 type="tel"
                 required
@@ -839,8 +852,11 @@ export function OwnerDashboard() {
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
+
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Area / Location</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Area / Location
+              </label>
               <select
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
@@ -853,8 +869,11 @@ export function OwnerDashboard() {
                 ))}
               </select>
             </div>
+
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Street Address</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Street Address
+              </label>
               <input
                 type="text"
                 required
@@ -864,8 +883,11 @@ export function OwnerDashboard() {
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Opening Hours</label>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Opening Hours (Optional)
+              </label>
               <input
                 type="text"
                 value={openingHours}
@@ -874,72 +896,125 @@ export function OwnerDashboard() {
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
               />
             </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Google Maps Link (Optional)
-              </label>
-              <input
-                type="url"
-                value={googleMapsUrl}
-                onChange={(e) => setGoogleMapsUrl(e.target.value)}
-                placeholder="https://maps.google.com/?q=..."
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Instagram URL (Optional)
-              </label>
-              <input
-                type="url"
-                value={instagramUrl}
-                onChange={(e) => setInstagramUrl(e.target.value)}
-                placeholder="https://instagram.com/yourhandle"
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-                Facebook URL (Optional)
-              </label>
-              <input
-                type="url"
-                value={facebookUrl}
-                onChange={(e) => setFacebookUrl(e.target.value)}
-                placeholder="https://facebook.com/yourpage"
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
-              />
+          </div>
+
+          {/* 3. Links & Socials */}
+          <div className="space-y-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              Map &amp; Social Links (Optional)
+            </h3>
+
+            <div className="grid grid-cols-1 gap-3">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    Google Maps Link
+                  </label>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                      [name, address, area, 'Port Harcourt'].filter(Boolean).join(', ')
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1D64EC] dark:text-blue-400 hover:underline"
+                  >
+                    Open Maps <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+                <input
+                  type="url"
+                  value={googleMapsUrl}
+                  onChange={(e) => setGoogleMapsUrl(e.target.value)}
+                  placeholder="https://maps.google.com/?q=..."
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                      Instagram URL
+                    </label>
+                    <a
+                      href="https://www.instagram.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-pink-600 dark:text-pink-400 hover:underline"
+                    >
+                      Open Instagram <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                  <input
+                    type="url"
+                    value={instagramUrl}
+                    onChange={(e) => setInstagramUrl(e.target.value)}
+                    placeholder="https://instagram.com/yourhandle"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                      Facebook URL
+                    </label>
+                    <a
+                      href="https://www.facebook.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1D64EC] dark:text-blue-400 hover:underline"
+                    >
+                      Open Facebook <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                  <input
+                    type="url"
+                    value={facebookUrl}
+                    onChange={(e) => setFacebookUrl(e.target.value)}
+                    placeholder="https://facebook.com/yourpage"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Short Description</label>
-            <input
-              type="text"
-              required
-              value={shortDesc}
-              onChange={(e) => setShortDesc(e.target.value)}
-              placeholder="One-line summary shown in search results"
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
-            />
-          </div>
+          {/* 4. Descriptions */}
+          <div className="space-y-3">
+            <div>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Short Description
+              </label>
+              <input
+                type="text"
+                required
+                value={shortDesc}
+                onChange={(e) => setShortDesc(e.target.value)}
+                placeholder="One-line summary shown in search results"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              />
+            </div>
 
-          <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Full Description</label>
-            <textarea
-              rows={3}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Tell customers about your specialties, delivery options, and pricing..."
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
-            />
+            <div>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                Full Description
+              </label>
+              <textarea
+                rows={3}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Tell customers about your specialties, delivery options, and pricing..."
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D64EC]"
+              />
+            </div>
           </div>
 
           <button
             type="submit"
             disabled={saving}
             style={{ backgroundColor: '#1D64EC' }}
-            className="hover:opacity-90 text-white font-semibold px-5 py-2 rounded-xl text-xs sm:text-sm transition-opacity cursor-pointer disabled:opacity-60"
+            className="hover:opacity-90 text-white font-semibold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-opacity cursor-pointer disabled:opacity-60"
           >
             {saving ? 'Saving...' : business ? 'Save Changes' : 'Submit Business'}
           </button>
