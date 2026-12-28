@@ -33,6 +33,8 @@ type BusinessWithMedia = Business & {
   logo_url?: string | null;
   banner_url?: string | null;
   opening_hours?: string | null;
+  instagram_url?: string | null;
+  facebook_url?: string | null;
 };
 
 type ProfileTab = 'all' | 'products' | 'reviews';
@@ -160,8 +162,8 @@ export function BusinessProfilePage() {
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto px-3 sm:px-6 py-6 space-y-4">
-        <div className="h-52 bg-white rounded-2xl border border-slate-200 animate-pulse" />
-        <div className="h-32 bg-white rounded-2xl border border-slate-200 animate-pulse" />
+        <div className="h-52 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 animate-pulse" />
+        <div className="h-32 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 animate-pulse" />
       </div>
     );
   }
@@ -169,10 +171,10 @@ export function BusinessProfilePage() {
   if (!business) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-14 text-center">
-        <div className="bg-white rounded-2xl border border-slate-200 p-8">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8">
           <Store className="w-9 h-9 text-slate-400 mx-auto mb-2.5" />
-          <h1 className="text-lg font-bold text-[#0A2540]">Business not found</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-lg font-bold text-[#0A2540] dark:text-white">Business not found</h1>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             This listing may have been removed or is pending approval.
           </p>
           <Link
@@ -211,7 +213,7 @@ export function BusinessProfilePage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           to="/search"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D64EC] hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D64EC] dark:text-blue-400 hover:underline"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Search
@@ -242,7 +244,7 @@ export function BusinessProfilePage() {
       </div>
 
       {/* Compact Facebook-Style Profile Header */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
         {/* Cover Banner (Clickable) */}
         <div
           onClick={() =>
@@ -275,7 +277,7 @@ export function BusinessProfilePage() {
                 business.logo_url &&
                 setLightbox({ src: business.logo_url, alt: `${business.name} logo` })
               }
-              className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-white bg-white shadow-md overflow-hidden flex items-center justify-center shrink-0 ${
+              className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-white dark:border-slate-900 bg-white dark:bg-slate-800 shadow-md overflow-hidden flex items-center justify-center shrink-0 ${
                 business.logo_url ? 'cursor-pointer' : 'cursor-default'
               }`}
             >
@@ -286,28 +288,28 @@ export function BusinessProfilePage() {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full bg-blue-50 flex items-center justify-center text-[#1D64EC]">
+                <div className="w-full h-full bg-blue-50 dark:bg-slate-800 flex items-center justify-center text-[#1D64EC]">
                   <Store className="w-10 h-10" />
                 </div>
               )}
             </button>
 
             <div className="mt-2.5 flex items-center justify-center gap-1.5 flex-wrap">
-              <h1 className="text-lg sm:text-2xl font-extrabold text-[#0A2540]">
+              <h1 className="text-lg sm:text-2xl font-extrabold text-[#0A2540] dark:text-white">
                 {business.name}
               </h1>
               {business.is_verified && (
                 <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#10B981] shrink-0" />
               )}
               {business.is_featured && (
-                <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                   <Star className="w-2.5 h-2.5 fill-amber-500 text-amber-500" />
                   Featured
                 </span>
               )}
             </div>
 
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {business.category?.name || 'Local Business'} • {business.area} • {products.length} products
             </p>
 
@@ -340,8 +342,8 @@ export function BusinessProfilePage() {
                 title={isSaved ? 'Remove from saved' : 'Save business'}
                 className={`inline-flex items-center justify-center gap-1 text-xs font-semibold py-2 px-3 rounded-lg transition-colors cursor-pointer ${
                   isSaved
-                    ? 'bg-rose-50 text-rose-600 border border-rose-200'
-                    : 'text-slate-700 bg-slate-100 hover:bg-slate-200'
+                    ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+                    : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
                 <Heart className={`w-3.5 h-3.5 ${isSaved ? 'fill-rose-500 text-rose-500' : ''}`} />
@@ -351,7 +353,7 @@ export function BusinessProfilePage() {
                 type="button"
                 onClick={() => setShowQr(true)}
                 title="Show QR code"
-                className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 py-2 px-2.5 rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 py-2 px-2.5 rounded-lg transition-colors cursor-pointer"
               >
                 <QrCode className="w-3.5 h-3.5" />
                 QR
@@ -360,7 +362,7 @@ export function BusinessProfilePage() {
                 type="button"
                 onClick={handleShare}
                 title="Share business"
-                className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 py-2 px-2.5 rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 py-2 px-2.5 rounded-lg transition-colors cursor-pointer"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
                 {copied ? 'Copied' : 'Share'}
@@ -369,7 +371,7 @@ export function BusinessProfilePage() {
           </div>
 
           {/* Compact Tabs (Facebook-style) */}
-          <div className="flex items-center gap-1.5 mt-4 pt-3 border-t border-slate-100">
+          <div className="flex items-center gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
             {([
               { id: 'all', label: 'All' },
               { id: 'products', label: `Products (${products.length})` },
@@ -381,8 +383,8 @@ export function BusinessProfilePage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`text-xs font-semibold px-3 py-1.5 rounded-full cursor-pointer transition-colors ${
                   activeTab === tab.id
-                    ? 'bg-blue-50 text-[#1D64EC]'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    ? 'bg-blue-50 dark:bg-blue-950/60 text-[#1D64EC] dark:text-blue-300'
+                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 {tab.label}
@@ -394,12 +396,12 @@ export function BusinessProfilePage() {
 
       {/* At a Glance Card */}
       {activeTab === 'all' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-2.5">
-          <h2 className="text-sm font-extrabold text-[#0A2540]">At a glance</h2>
-          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 space-y-2.5">
+          <h2 className="text-sm font-extrabold text-[#0A2540] dark:text-white">At a glance</h2>
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             {business.description || business.short_description}
           </p>
-          <div className="space-y-1.5 pt-1 text-xs text-slate-600">
+          <div className="space-y-1.5 pt-1 text-xs text-slate-600 dark:text-slate-400">
             <p className="flex items-center gap-2">
               <MapPin className="w-3.5 h-3.5 text-[#1D64EC] shrink-0" />
               <span>
@@ -417,28 +419,55 @@ export function BusinessProfilePage() {
               </p>
             )}
           </div>
+
+          {(business.instagram_url || business.facebook_url) && (
+            <div className="flex flex-wrap items-center gap-2 pt-2">
+              {business.instagram_url && (
+                <a
+                  href={business.instagram_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-pink-50 dark:bg-pink-950/50 text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-pink-800 hover:opacity-90 transition-opacity"
+                >
+                  Instagram
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+              {business.facebook_url && (
+                <a
+                  href={business.facebook_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-[#1D64EC] dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:opacity-90 transition-opacity"
+                >
+                  Facebook
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+            </div>
+          )}
         </div>
       )}
 
       {/* Location Map Card — only shown when the business added a Google Maps link */}
       {activeTab === 'all' && hasMapLink && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-3">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-[#1D64EC]" />
-              <h2 className="text-sm font-extrabold text-[#0A2540]">Location</h2>
+              <h2 className="text-sm font-extrabold text-[#0A2540] dark:text-white">Location</h2>
             </div>
             <a
               href={mapsLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1D64EC] hover:underline"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1D64EC] dark:text-blue-400 hover:underline"
             >
               Open in Google Maps
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>
-          <div className="overflow-hidden rounded-xl border border-slate-200">
+          <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
             <iframe
               title={`${business.name} location`}
               width="100%"
@@ -453,10 +482,10 @@ export function BusinessProfilePage() {
 
       {/* Compact Products & Services Catalogue (Jumia-style 2-col mobile grid) */}
       {(activeTab === 'all' || activeTab === 'products') && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-3">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 space-y-3">
           <div className="flex items-center gap-1.5">
             <ShoppingBag className="w-4 h-4 text-[#1D64EC]" />
-            <h2 className="text-sm font-extrabold text-[#0A2540]">Products &amp; Services</h2>
+            <h2 className="text-sm font-extrabold text-[#0A2540] dark:text-white">Products &amp; Services</h2>
           </div>
 
           {products.length > 0 ? (
@@ -466,13 +495,13 @@ export function BusinessProfilePage() {
                 return (
                   <div
                     key={item.id}
-                    className="rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between bg-white"
+                    className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between bg-white dark:bg-slate-950"
                   >
                     {imgUrl && (
                       <button
                         type="button"
                         onClick={() => setLightbox({ src: imgUrl, alt: item.name })}
-                        className="w-full aspect-square overflow-hidden bg-slate-100 cursor-pointer block"
+                        className="w-full aspect-square overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-pointer block"
                       >
                         <img
                           src={imgUrl}
@@ -483,17 +512,17 @@ export function BusinessProfilePage() {
                     )}
                     <div className="p-2.5 flex flex-col justify-between flex-1">
                       <div>
-                        <h3 className="text-xs font-bold text-[#0A2540] line-clamp-2 leading-snug">
+                        <h3 className="text-xs font-bold text-[#0A2540] dark:text-white line-clamp-2 leading-snug">
                           {item.name}
                         </h3>
                         {item.description && (
-                          <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
                             {item.description}
                           </p>
                         )}
                       </div>
-                      <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
-                        <span className="text-xs sm:text-sm font-extrabold text-[#0A2540]">
+                      <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-1">
+                        <span className="text-xs sm:text-sm font-extrabold text-[#0A2540] dark:text-white">
                           {formatNaira(item.price)}
                         </span>
                         <a
@@ -504,7 +533,7 @@ export function BusinessProfilePage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => trackEvent(business.id, 'product_view', item.id)}
-                          className="text-[11px] font-semibold text-emerald-600 hover:underline shrink-0"
+                          className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0"
                         >
                           Enquire →
                         </a>
@@ -515,7 +544,7 @@ export function BusinessProfilePage() {
               })}
             </div>
           ) : (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               This business hasn&apos;t added any products or services yet. Use WhatsApp or Call above to ask about availability.
             </p>
           )}
@@ -524,8 +553,8 @@ export function BusinessProfilePage() {
 
       {/* Reviews */}
       {(activeTab === 'all' || activeTab === 'reviews') && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-4">
-          <BusinessReviews businessId={business.id} />
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4">
+          <BusinessReviews businessId={business.id} ownerId={business.owner_id} />
         </div>
       )}
 
@@ -537,18 +566,18 @@ export function BusinessProfilePage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl p-5 w-full max-w-xs text-center shadow-2xl relative"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 w-full max-w-xs text-center shadow-2xl relative"
           >
             <button
               type="button"
               onClick={() => setShowQr(false)}
               aria-label="Close QR code"
-              className="absolute top-3 right-3 p-1 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+              className="absolute top-3 right-3 p-1 rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
-            <h3 className="text-sm font-extrabold text-[#0A2540]">{business.name}</h3>
-            <p className="text-[11px] text-slate-500 mt-0.5">
+            <h3 className="text-sm font-extrabold text-[#0A2540] dark:text-white">{business.name}</h3>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
               Scan to open this storefront on Findora
             </p>
             <div className="my-4 p-3 bg-slate-50 rounded-xl border border-slate-200 inline-block">
@@ -579,13 +608,6 @@ export function BusinessProfilePage() {
         alt={lightbox?.alt}
         onClose={() => setLightbox(null)}
       />
-            {/* Reviews */}
-      {(activeTab === 'all' || activeTab === 'reviews') && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-4">
-          <BusinessReviews businessId={business.id} ownerId={business.owner_id} />
-        </div>
-      )}
-
     </div>
   );
 }
