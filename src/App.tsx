@@ -42,7 +42,8 @@ export default function App() {
           <ScrollToTop />
           <div className="min-h-screen flex flex-col bg-vendora-soft text-vendora-navy">
             <Navbar />
-            <main className="flex-1 pb-20 md:pb-6">
+            <main className="flex-1 pb-20">
+
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/search" element={<SearchPage />} />
