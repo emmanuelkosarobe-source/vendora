@@ -4,7 +4,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './features/auth/AuthContext';
 import { Navbar } from './components/layout/Navbar';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
-import { Footer } from './components/layout/Footer';
 import { ScrollToTop } from './components/layout/ScrollToTop';
 import { ProtectedRoute } from './components/guards/ProtectedRoute';
 import { AuthPage } from './features/auth/AuthPage';
@@ -43,7 +42,7 @@ export default function App() {
           <ScrollToTop />
           <div className="min-h-screen flex flex-col bg-vendora-soft text-vendora-navy">
             <Navbar />
-            <main className="flex-1">
+            <main className="flex-1 pb-20 md:pb-6">
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/search" element={<SearchPage />} />
@@ -89,7 +88,6 @@ export default function App() {
                 />
               </Routes>
             </main>
-            
             <MobileBottomNav />
           </div>
         </BrowserRouter>
