@@ -89,7 +89,7 @@ export default function App() {
                 />
               </Routes>
             </main>
-            <Footer />
+            
             <MobileBottomNav />
           </div>
         </BrowserRouter>

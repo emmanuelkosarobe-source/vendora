@@ -1,0 +1,16 @@
+{
+  "name": "Findora — Discover. Connect. Grow.",
+  "short_name": "Findora",
+  "description": "Discover verified local businesses, products, and daily deals across UniPort and Port Harcourt.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A2540",
+  "theme_color": "#0A2540",
+  "icons": [
+    {
+      "src": "/og-banner.png",
+      "sizes": "1200x630",
+      "type": "image/png"
+    }
+  ]
+}
